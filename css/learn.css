@@ -1,0 +1,6 @@
+/* What the learning pages share: the school trips, the explorers, the teacher's kit and the atlas. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fr-do{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-top:24px}
+.p-schools,.p-explorers,.p-teachers{background:#f1eee5}
+main :is(input,select,textarea).in,.sc-form :is(input,select,textarea),.sc-msg textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid #6d7f71;border-radius:2px;background:#fff;color:#20352d;font-size:1.0625rem;line-height:1.6}
+.lead{max-width:38rem;font-size:clamp(1.1rem,1.35vw,1.35rem);line-height:1.8;text-wrap:pretty}

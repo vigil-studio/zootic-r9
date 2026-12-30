@@ -1,0 +1,114 @@
+/* One animal, one pool of light. Composition follows the photograph: tall, mid, long, full width, or leaving by an edge. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.detail main{overflow:clip}
+.one{position:relative;--sh:max(100svh,600px);--cx:32%;--h:min(66svh,40vw/var(--r),var(--ph));--foot:80%}
+.stage{position:relative;height:var(--sh);overflow:clip}
+.say-l{--cx:68%}
+/* the ground is one rendered set (tools/skins.py). It runs off the page on the animal's side and gives way to the dark where the words stand */
+.ground{--to:right;--a:50%;--b:77%;position:absolute;inset:0;pointer-events:none;-webkit-mask:linear-gradient(to var(--to),#000 var(--a),#0000 var(--b)),linear-gradient(#0004,#000 24%,#000 80%,#0000);mask:linear-gradient(to var(--to),#000 var(--a),#0000 var(--b)),linear-gradient(#0004,#000 24%,#000 80%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.say-l .ground{--to:left}.fit-long .ground{--a:60%;--b:86%}.fit-tall .ground{--a:44%;--b:74%}
+.plate{--pw:max(calc(var(--sh)*1.92),100vw);position:absolute;max-width:none;width:var(--pw);height:auto;left:var(--cx);top:var(--py);transform:translate(calc(-50% + var(--ox)*1%),calc(-50% + var(--oy)*1%)) scale(calc(var(--m)*var(--z)),var(--z))}
+.set-bed,.set-cliff{--py:var(--foot)}
+/* feet stand at 75.2% of the ledge picture */
+.set-ledge .plate{--pw:max(calc(var(--sh)*1.82),92vw);--py:var(--foot);transform-origin:50% 75.2%;transform:translate(calc(-50% + var(--ox)*1%),-75.2%) scale(calc(var(--m)*var(--z)),var(--z))}
+.set-water{--foot:57%}.set-water .plate{--pw:max(calc(var(--sh)*1.76),92vw);--py:calc(var(--foot) - 4%)}
+/* the lamp of the hall, hanging where the ledge picture is lit from */
+.lamp{--pw:max(calc(var(--sh)*1.82),92vw);--w:calc(var(--pw)*.082);--lx:.072;--ly:.185;position:absolute;width:var(--w);aspect-ratio:300/525;left:calc(var(--cx) + var(--pw)*(var(--ox)/100 + var(--lx)*var(--m)*var(--z)));top:calc(var(--foot) - var(--pw)*.625*(.752 - var(--ly))*var(--z));transform:translate(-50%,-80%);background:url(../set/lamp-side.webp) 100% 0/200% 100%;pointer-events:none}.on-shelf .lamp{--lx:-.07}.fit-tall .lamp{--ly:.13}
+.fig{position:absolute;isolation:isolate;height:var(--h);width:calc(var(--h)*var(--r));left:var(--cx);top:var(--foot);transform:translate(-50%,-100%);transform-origin:0 0}
+.fig img{width:100%;height:100%;max-width:none;-webkit-user-drag:none;user-select:none}
+.fit-mid{--h:min(64svh,54vw/var(--r),var(--ph))}.fit-long{--h:min(60svh,62vw/var(--r),var(--ph));--cx:37%}.fit-long.say-l{--cx:63%}.fit-tall{--h:min(57svh,46vw/var(--r),var(--ph));--foot:84%;--cx:30%}.fit-tall.say-l{--cx:70%}.set-ledge.fit-mid{--h:min(55svh,54vw/var(--r),var(--ph))}
+/* standing: the shadow the lamp of this page throws from this animal, traced on the stone (tools/skins.py stand) */
+.fig .cast{position:absolute;height:auto;z-index:-1;pointer-events:none}
+/* goods: a contact shadow under each lowest point */
+.fig .cs{position:absolute;left:-10%;width:120%;height:auto;aspect-ratio:12/5;bottom:calc(var(--h)*var(--r)*-.12);z-index:-1}
+/* seen from above, or holding on to the rock */
+.set-bed .fig,.set-cliff .fig{top:var(--foot);transform:translate(-50%,-50%)}.set-bed,.set-cliff{--foot:47%}
+.set-water .fig{transform:translate(-50%,-50%)}
+.set-bed .fig:not(.shaded) img{filter:drop-shadow(calc(var(--fx)*4px) calc(var(--fy)*5px) 3px #0b0806b0) drop-shadow(calc(var(--fx)*15px) calc(var(--fy)*17px) 13px #0b080685)}.set-cliff .fig:not(.shaded) img{filter:drop-shadow(calc(var(--fx)*5px) 6px 4px #06070acc) drop-shadow(calc(var(--fx)*18px) 24px 18px #06070a99)}
+/* the lit case: a black steel box under its own lamp, made to the measure of each white photograph (tools/skins.py cases); the photograph lies on its opal back, untouched */
+.one.set-lit{--cx:33%;--foot:54%;--h:min(54svh,46vw/var(--r),var(--ph))}.one.set-lit.say-l{--cx:67%}.set-lit .fig{transform:translate(-50%,-50%)}
+.fig .case{position:absolute;height:auto;z-index:-1;pointer-events:none}
+/* a canvas on the wall of /art/, under the same brass lamp: 50 x 76.5 cm, the light 190 x 236 cm */
+.one.set-art{--end:9%;--cx:36%;--foot:58%;--h:min(62svh,var(--ph))}.one.set-art.say-l{--cx:64%}.set-art .fig{transform:translate(-50%,-50%)}
+.pool{position:absolute;z-index:-1;left:-140%;top:-62.4%;width:380%;height:308.5%;background:url(../art/lamp.webp) 0 0/100% 100%;pointer-events:none}
+.fix{position:absolute;z-index:1;left:10%;top:-29.1%;width:80%;height:20.92%;background:url(../art/brass.webp) 0 0/100% 100%;pointer-events:none}
+.set-art .stage::after,.set-lit .stage::after{content:"";position:absolute;inset:auto 0 0;height:var(--end,15%);background:linear-gradient(#f1eee500,#f1eee5);pointer-events:none}
+.facts figure{width:min(100%,520px)}.facts figure img{width:100%;height:auto}.facts figcaption{color:var(--mist);margin-top:10px}
+/* words */
+.say{position:absolute;z-index:2;top:0;height:var(--sh);width:min(30vw,520px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding-top:70px}
+.say-r .say{right:var(--edge)}.say-l .say{left:var(--edge)}
+.nm b,.nm span{display:block}.say h1{line-height:1.3}[dir=rtl] .say h1:not(.twin) b{line-height:1.72}.age{display:block;font:400 clamp(1.1rem,1.35vw,1.35rem)/1.6 Plex,sans-serif;margin-top:4px}.say h1 s{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.twin .age{display:inline;margin-inline-start:.3em}.say h1 b{font-size:clamp(2.3rem,3.5vw,3.7rem);font-weight:400}.say h1 span{font:400 clamp(1.1rem,1.35vw,1.35rem)/1.5 Plex,sans-serif;color:var(--mist);margin-top:10px;text-wrap:balance}.say h1.lg b{font-size:clamp(1.65rem,2vw,2.2rem);line-height:1.5}[dir=ltr] .say h1.lg b{line-height:1.25;text-align:left}[dir=rtl] .say h1 span[dir=ltr]{text-align:right}[dir=ltr] .say h1 span[dir=rtl]{text-align:left}
+/* nineteen listings share one Arabic name: there the morph name is as large as it */
+.say h1.twin b,.say h1.twin span{font:400 clamp(1.75rem,2.35vw,2.55rem)/1.5 Messiri,serif;color:var(--bone);margin-top:0}.say h1.twin b{font-size:clamp(1.95rem,2.75vw,3rem);line-height:1.4}.say h1.twin span{line-height:1.25}
+.say .full{font-size:1rem;line-height:1.6;max-width:46ch;text-wrap:balance}[dir=rtl] .say .full{text-align:right}[dir=ltr] .say .full{text-align:left}.say .full+.full{margin-top:-10px}
+.say p{color:var(--mist);max-width:40ch}.say .row{margin-top:12px}
+.fit-tall .say{justify-content:flex-end;padding-bottom:calc(var(--sh)*.15)}
+.fit-long .say{width:min(28vw,460px)}
+/* its snout reaches for the words: the name stands on two lines */
+@media(min-width:821px){[data-id="95849980"] .say{width:min(23vw,420px)}.one[data-id="216072863"].say-l{--cx:65%}}
+/* the whole width belongs to the picture */
+.fit-full{--h:calc(100vw/var(--r));--cx:50%;--foot:0%}.fit-full .stage{display:flow-root;height:auto;min-height:0}.fit-full .fig{position:relative;left:0;top:0;transform:none;width:100%;height:auto;aspect-ratio:var(--r);margin-top:92px}.fit-full .plate{--pw:108vw;left:50%;top:50%}.fit-full .ground{--a:100%;--b:100%;-webkit-mask:linear-gradient(#0004,#000 24%,#000 58%,#0005 80%,#0000);mask:linear-gradient(#0004,#000 24%,#000 58%,#0005 80%,#0000)}
+.fit-full .say h1 span{color:var(--bone)}.fit-full .say{top:auto;left:30vw;width:28vw;height:auto;padding:0;margin-top:-19.6vw}
+.edge-right .fig{left:auto;right:0;transform:translate(0,-50%)}.edge-right{--h:min(72svh,66vw/var(--r),var(--ph))}.edge-right.fit-long,.edge-right.fit-mid{--cx:70%}
+.edge-low .fig{top:auto;bottom:-1px;transform:none}.edge-low{--h:min(76svh,58vw/var(--r),var(--ph))}
+/* its driftwood is cut by the photograph's top: there it stands above the lamp's reach */
+[data-id="2064413355"] #animal{-webkit-mask:linear-gradient(#0000,#000 17%);mask:linear-gradient(#0000,#000 17%)}
+.edge-left .fig{left:0;transform:translate(0,-100%)}.edge-left{--h:min(74svh,60vw/var(--r),var(--ph))}
+.edge-floor .fig{top:auto;bottom:0;transform:translateX(-50%)}.edge-floor{--h:min(80svh,46vw/var(--r),var(--ph))}.edge-floor .cs,.edge-corner .cs{display:none}.edge-floor .fig{bottom:-1.2vw}
+.edge-corner .fig{left:-1px;top:auto;bottom:-1px;transform:none}.edge-corner{--h:min(76svh,58vw/var(--r),var(--ph))}
+/* facts, neighbours */
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:3fr 2fr;gap:28px 6vw;padding:44px var(--edge) 64px}.facts dl{display:flex;flex-wrap:wrap;gap:22px clamp(28px,4vw,72px)}.facts dt{color:var(--mist);font-size:1rem}.facts dd a{display:inline-flex;min-height:44px;align-items:center;margin-block:-8px}.facts a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.facts a:active{color:var(--lamp)}@media(hover:hover){.facts a:hover{color:var(--lamp)}}.facts .asis{flex-basis:100%;grid-column:1/-1}.facts .asis dd{max-width:60ch}[dir=ltr] .facts .asis dd{text-align:left}.facts p{color:var(--mist);max-width:58ch}
+.kin{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:10px var(--edge) 70px}.kin a{min-height:48px;transition:color .22s}.kin a:active{color:var(--lamp)}@media(hover:hover){.kin a:hover{color:var(--lamp)}}.kin [rel]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-content:center;width:34%;line-height:1.5}.kin [rel] :is(span,em){color:var(--mist);font-size:1rem;font-style:normal}.kin em[dir=ltr]{text-align:right}.kin i{grid-row:1/4;width:84px;height:114px;background:var(--c);clip-path:var(--leaf)}.kin i img{width:100%;height:100%;object-fit:cover}.kin [rel=next]{grid-template-columns:minmax(0,1fr) auto;text-align:end}.kin [rel=next] em{text-align:left}.kin [rel=next] i{grid-column:2;grid-row:1/4}[dir=ltr] .kin [rel=next] em{text-align:right}.kin .back{display:flex;align-items:center;text-align:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+:root{--leaf:polygon(50% 0,63% 1.5%,75% 6%,86% 13%,94% 22%,99% 33%,100% 43%,97% 54%,90% 66%,80% 78%,68% 89%,58% 96.5%,50% 100%,42% 96.5%,32% 89%,20% 78%,10% 66%,3% 54%,0 43%,1% 33%,6% 22%,14% 13%,25% 6%,37% 1.5%)}
+/* closer */
+.lens{position:absolute;z-index:5;top:0;height:var(--sh);width:min(30vw,520px);display:flex;align-items:center;gap:10px;pointer-events:none}.say-r .lens{right:var(--edge);justify-content:right}.say-l .lens{left:var(--edge);justify-content:left}.lens>*{pointer-events:auto}.lens[hidden]{display:none}.lens button{min-width:52px}.fit-full .lens{height:100svh}
+.one.near .stage{cursor:grab;touch-action:none;z-index:4}.one.near .stage:active{cursor:grabbing}.one.near .stage::after{content:none}@media(min-width:821px){.one.near .stage{--w:left;-webkit-mask:linear-gradient(to var(--w),#0000 calc(var(--edge) + 225px),#000 calc(var(--edge) + 330px));mask:linear-gradient(to var(--w),#0000 calc(var(--edge) + 225px),#000 calc(var(--edge) + 330px))}.one.near.say-l .stage{--w:right!important}}.one.near .say{opacity:0;visibility:hidden}.say{transition:opacity .3s}.top{transition:opacity .3s,visibility .3s,background .35s}html:has(.one.near) .top{opacity:0;visibility:hidden}.stage{touch-action:pan-y pinch-zoom}.fig{will-change:transform}
+/* supplies, game and canvases: the shop counter, paper white */
+.paper{--night:#e9e8e1;--bone:#20352d;--mist:#46565c;--lamp:#9a430f;--ink:#f4f2ea;background:var(--paper);color:var(--bone)}html:has(.paper){background:var(--paper)}.paper .brand i{background-color:#fff}
+.set-paper{--h:min(66svh,46vw/var(--r),var(--ph));--foot:49%}.set-paper .fig{transform:translate(-50%,-50%)}.set-paper .fig,.set-paper:not(.hung) #animal{mix-blend-mode:multiply}.set-paper .stage{background:radial-gradient(ellipse 60% 75% at var(--cx) 45%,#fff,#f4f3ee 45%,var(--paper) 100%)}
+.set-paper:not(.hung) #animal{filter:brightness(1.035)}
+.set-paper .btn:active{background:var(--lamp)}@media(hover:hover){.set-paper .btn:hover{background:var(--lamp)}}
+.set-paper.hung .fig{mix-blend-mode:normal}.hung .fig img{box-shadow:0 2px 3px #0d202833,14px 26px 44px #0d202844}
+@media(max-width:1000px) and (min-width:821px){.say{width:34vw}}
+@media(max-width:820px){
+.one,.one.say-l,.one.say-r{--cx:50%;--sh:62svh;--foot:90%;--h:min(42svh,96vw/var(--r),var(--ph))}
+.stage{min-height:0}.one.fit-long{--sh:52svh;--foot:82%}.one.fit-tall{--sh:66svh;--h:min(49svh,90vw/var(--r),var(--ph));--foot:92%}
+.one:is(.set-bed,.set-cliff,.set-paper,.set-water){--foot:56%}
+.one:is(.set-lit,.set-art).say-l{--cx:50%}.one.set-lit{--cx:50%;--sh:66svh;--foot:56%;--h:min(38svh,86vw/var(--r),var(--ph))}.one.set-art{--cx:50%;--end:6%;--sh:60svh;--foot:62%;--h:min(37svh,var(--ph))}.pool{background-image:url(../art/lamp-s.webp)}
+.ground,.fit-long .ground,.fit-tall .ground{--a:100%;--b:100%}.set-ledge .plate{--pw:calc(var(--sh)*2.12)}.lamp{display:none}.set-paper .stage{background:radial-gradient(ellipse 62% 54% at 50% 46%,#fff,#f4f3ee 45%,var(--paper) 100%)}.fit-full .plate{--pw:max(164vw,calc(var(--sh)*1.65))}
+.say,.say-l .say,.say-r .say,.one.fit-full .say{position:relative;inset:auto;width:auto;height:auto;margin:0;padding:18px var(--edge) 0;justify-content:flex-start}.say h1 b{font-size:2.35rem}[dir=rtl] .say h1:not(.twin) b{line-height:1.45}[dir=ltr] .say h1 b{font-size:2.05rem;line-height:1.15}[dir=ltr] .say h1.lg b{line-height:1.25}.say h1.twin b{font-size:clamp(1.75rem,8.2vw,2.2rem)}.say h1.twin span{font-size:clamp(1.5rem,7vw,1.9rem)}.say h1.nm.lg b{font-size:clamp(1.4rem,6.6vw,1.7rem);line-height:1.45}.say{gap:10px}.set-paper{--sh:50svh}.one.set-paper{--sh:50svh;--h:min(37svh,80vw/var(--r),var(--ph))}
+.edge-right .fig{right:0}.fit-full .fig{width:124vw;margin-inline:-12vw;margin-top:76px}
+.facts{grid-template-columns:1fr;padding-top:34px}.facts dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.kin{flex-wrap:wrap;padding-bottom:44px}.kin [rel]{width:calc(50% - 12px);grid-template-columns:1fr;row-gap:2px;align-content:start}.kin [rel] i{grid-row:auto;margin-bottom:10px}.kin [rel=next]{grid-template-columns:1fr;justify-items:end}.kin [rel=next] i{grid-column:1;grid-row:1}.kin .back{order:3;width:100%;justify-content:center}.kin b{overflow-wrap:anywhere}
+.one .lens{inset:var(--lens,auto) var(--edge) auto;width:auto;height:64px;margin:0;justify-content:center}}
+@media(min-width:561px) and (max-width:820px){.one.set-ledge{--h:min(36svh,80vw/var(--r),var(--ph))}}
+/* a phone held upright: the picture gives way until the whole name and its button stand 16 px clear of the bar, whatever the length of the name */
+@media(max-width:820px) and (min-height:640px){
+.view{display:flex;flex-direction:column;max-height:calc(100svh - var(--bar) - 16px)}.say{flex:none}.stage{flex:0 1 var(--sh);min-height:200px}
+.one:not(.fit-full) .stage{container-type:size}.fit-full .stage{flex:none}.stage>*{--sh:100cqh}
+.one,.one.say-l,.one.say-r{--h:min(67.7cqh,96vw/var(--r),var(--ph))}.one.fit-long{--h:min(80.8cqh,96vw/var(--r),var(--ph))}.one.fit-tall{--h:min(74.2cqh,90vw/var(--r),var(--ph))}.one.set-lit{--h:min(57.6cqh,86vw/var(--r),var(--ph))}.one.set-art{--h:min(61.7cqh,var(--ph))}.one.set-paper{--h:min(74cqh,80vw/var(--r),var(--ph))}}
+@media(min-width:561px) and (max-width:820px) and (min-height:640px){.one.set-ledge{--h:min(58cqh,80vw/var(--r),var(--ph))}}
+
+/* a phone held sideways: the whole animal and its words in one view, above the bar */
+@media(max-height:500px) and (min-width:821px){.one{--sh:max(calc(100svh - var(--bar)),300px)}.say{padding-top:56px;gap:4px;width:32vw}.fit-tall .say{padding-bottom:12px}.say h1 b{font-size:1.9rem}[dir=rtl] .say h1:not(.twin) b{line-height:1.6}[dir=rtl] .say:has(.flag) h1:not(.twin) b{font-size:1.45rem}.say .row{flex-wrap:nowrap;gap:14px;margin-top:6px}.say .row>*{white-space:nowrap}.say .btn{padding-inline:15px}[dir=ltr] .fit-long.say-l:not(.set-lit){--cx:65.5%}.say h1.lg b{font-size:1.25rem}.say h1.twin b{font-size:1.45rem}.say h1.twin span{font-size:1.3rem}.say h1 span{margin-top:2px}.say .full+.full{margin-top:-4px}.lamp{display:none}
+/* the chameleon too: whole, on the right; its branch comes out of the dark where the words stand */
+.one.fit-full{--h:min(calc(var(--sh) - 60px),62vw/var(--r))}.fit-full .stage{height:var(--sh)}.fit-full .fig{position:absolute;left:auto;right:0;top:auto;bottom:0;margin:0;width:calc(var(--h)*var(--r));height:var(--h)}.fit-full .plate{--pw:120vw}.fit-full .stage{-webkit-mask:linear-gradient(to left,#000 calc(var(--h)*var(--r)*.89),#0000 calc(var(--h)*var(--r)));mask:linear-gradient(to left,#000 calc(var(--h)*var(--r)*.89),#0000 calc(var(--h)*var(--r)))}.fit-full .say{top:0;left:var(--edge);width:32vw;height:var(--sh);margin:0;padding-top:56px}.fit-full .lens{height:var(--sh)}}
+
+
+/* R3 — no blown-up chameleon or hidden information. Its whole silhouette fits in the scene. */
+@media(min-width:821px) and (min-height:501px){
+.one[data-id="370599683"]{--sh:max(100svh,620px);--h:min(68svh,56vw/var(--r),var(--ph));--foot:55%;--cx:32%}
+.one[data-id="370599683"].say-l{--cx:68%}
+.one[data-id="370599683"] .fig{top:var(--foot);transform:translate(-50%,-50%)}
+.one[data-id="370599683"] .say{justify-content:center;max-width:520px}
+.one[data-id="370599683"] .ground{--a:55%;--b:78%}
+}
+@media(min-width:2000px) and (min-height:650px){
+.detail .one:not(.fit-full):not(.set-paper):not(.set-lit):not(.set-art){--h:min(60svh,49vw/var(--r),var(--ph))}
+.detail .say{width:min(30vw,780px);max-width:780px}
+.detail .say h1 b{font-size:clamp(3.5rem,3.2vw,6rem)}
+.detail .say h1 span{font-size:1.55rem}
+.detail .say .row,.detail .say p{font-size:1.25rem}
+}
+@media(max-width:820px) and (max-aspect-ratio:4/5){.one[data-id="370599683"]{--h:calc(104vw/var(--r));--cx:46%}}
+

@@ -1,0 +1,16 @@
+// How a name is looked for: by the list of all animals and by the map of the exhibition.
+ // one spelling for both sides: Arabic figures, 30x30 or 30×30, 2kg or 2 kg, and a full stop only inside a figure or an abbreviation
+export const N=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0660-\u0669\u06f0-\u06f9]/g,c=>c.charCodeAt()&15).replace(/\u066b/g,'.').replace(/(\d)\s*[x*×]\s*(?=\d)/g,'$1 ').replace(/(\d)(?=\p{L})/gu,'$1 ').replace(/[\u064b-\u065f\u0670\u0640\u0300-\u036f\u200e\u200f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}.]+/gu,' ').replace(/(^|[^\p{L}\p{N}])\.|\.(?![\p{L}\p{N}])/gu,'$1 ').replace(/\s+/g,' ').trim(),E=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+// the words of the filter find its animals too, one or many, in both languages
+export const KIN={snakes:'ثعبان ثعابين أفعى أفاعي حية حيات snake snakes',lizards:'سحلية سحالي lizard lizards',mammals:'ثدييات حيوان ثديي mammal mammals',amphibians:'برمائيات برمائي amphibian amphibians',arthropods:'مفصليات حشرة حشرات arthropod arthropods insect insects',reptiles:'زواحف زاحف reptile reptiles',enclosures:'حوض أحواض enclosure enclosures tank',lighting:'إضاءة تدفئة lighting heating',food:'طعام أغذية food',cats:'قطط قطة cat cats',canvases:'لوحة لوحات canvas canvases'},kin=g=>' '+g.map(k=>KIN[k]||'').join(' '),FROG=/ضفدع|frog|toad/i,more=(s,g)=>s+kin(g)+(FROG.test(s)&&!/tank|حوض/.test(s)?' ضفدع ضفادع frog frogs':'');
+ // the article is not part of a name: الحرباء finds حرباء
+export const hit=(k,w)=>w.every(v=>k.includes(v)||/^ال.../.test(v)&&k.includes(v.slice(2)));
+// A small slip in an English word: one letter missing, too many, wrong or two changed about (rabit, camaleon, pyhton); from eight letters on, two of them. Asked for only when nothing
+// is found as it was written, so a right word never brings more than it did. The first letter has to be right: rat is no cat. An unfinished word is held against the beginning of the name
+const slip=(a,b,max,all=a.length<5)=>{let p2=null,p=Array.from({length:b.length+1},(_,j)=>j),best=99;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1)}p2=p;p=c}for(let j=Math.max(1,b.length-(all?0:b.length));j<=b.length;j++)best=Math.min(best,p[j]);return best<=max};
+// Arabic: one slip, from five letters on, the article left out on both sides (بنتورنج, المرموست). A word of five or six letters is held against whole names only: so short a beginning, with a slip in it, would fit too much
+const bare=s=>/^ال.{3}/.test(s)?s.slice(2):s;
+export const near=(k,w)=>w.every(v=>{if(k.includes(v))return true;if(/^[a-z]{4,}$/.test(v))return k.split(' ').some(x=>x[0]===v[0]&&x.length>3&&x.length>=v.length-2&&slip(v,x,v.length>7?2:1));const q=bare(v);if(!/^[\u0621-\u064a]{5,}$/.test(q))return false;
+ return k.split(' ').some(y=>{const x=bare(y);return x[0]===q[0]&&x.length>=Math.max(4,q.length-1)&&slip(q,x,1,q.length<7)})});
+// every word stands there whole, not as a part of another one: corn is in "corn snake", not in "the snake corner"
+export const whole=(k,w)=>w.every(v=>[v,'ال'+v,bare(v)].some(x=>` ${k} `.includes(` ${x} `)));

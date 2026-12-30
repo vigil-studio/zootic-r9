@@ -1,0 +1,81 @@
+/* R4: a bright gallery. Every animal has its own glass; the tanks are illustrative (tools/tanks.py), the animals are the store's photographs. */
+:is(.r4-home,.r4-atlas-page,.r4-detail-page){--g-bg:#f1eee5;--g-ink:#20352d;--g-soft:#4d6155;--g-line:#babfb0;--g-green:#304b3a}
+html.js .r4-home .top,.r4-atlas-page .top,.r4-detail-page .top{background:var(--g-bg);color:var(--g-ink)}
+.r4-gallery,.r4-detail{background:var(--g-bg);color:var(--g-ink)}.r4-zoom :focus-visible{outline-color:#20352d}:is(.r4-gallery,.r4-detail,.r4-zoom) .nophoto{color:#20352d}.r4-animal .nophoto{background:#e4e6dc;height:100%;min-height:0}
+.r4-gallery ::selection{background:var(--g-green)}
+:is(.r4-gallery,.r4-detail) :focus-visible{outline-color:var(--g-ink)}
+.r4-gallery .tlink:is(:hover,:active),.r4-detail .tlink:is(:hover,:active){color:#8d3d16}
+.r4-gallery .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.r4-gallery{padding:clamp(104px,8vw,132px) var(--edge) clamp(48px,6vw,92px)}
+/* the Messiri letters hang far below their line: the words under them start clear of the tails */
+.r4-heading{display:flex;justify-content:space-between;gap:16px 40px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--g-line)}
+.r4-heading h1{font-size:clamp(3rem,5vw,5.7rem);line-height:1.3}[dir=ltr] .r4-heading h1{font-size:clamp(2.4rem,4vw,4.6rem);line-height:1.12}
+.r4-heading p{font-size:clamp(1rem,1.3vw,1.25rem);margin-top:clamp(14px,1.5vw,26px);max-width:42rem}
+.r4-video{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid currentColor;white-space:nowrap;font-size:1rem;transition:color .22s}.r4-video span{font-size:1rem}
+.r4-directory{scroll-margin-top:90px;padding-top:18px}
+.r4-filter{display:flex;align-items:center;justify-content:space-between;gap:10px 18px}.r4-filter h2{font-size:clamp(1.7rem,2.7vw,2.8rem)}
+html:not(.js) .r4-search{display:none}.r4-search{display:flex;width:min(100%,400px);min-width:0;border-bottom:1px solid var(--g-green)}.r4-search:focus-within{border-color:var(--g-ink)}
+.r4-search input{flex:1;min-width:0;min-height:48px;border:0;border-radius:0;background:none;padding:8px 4px;color:inherit;appearance:none}.r4-search input::placeholder{color:var(--g-soft);opacity:1}.r4-search input:focus-visible{outline:0;box-shadow:inset 0 -3px var(--g-ink)}
+.r4-search button{font-weight:500;padding:8px 14px;min-height:48px;white-space:nowrap}
+.r4-atlas .r4-search{width:100%}
+.r4-kinds{display:flex;flex-wrap:wrap;gap:4px 6px;padding:12px 0;border-bottom:1px solid var(--g-line);margin-bottom:18px}
+.r4-kinds a{display:flex;align-items:center;gap:7px;padding:0 15px;min-height:44px;color:var(--g-green);transition:background .2s,color .2s}.r4-kinds a span{font-size:.875em}
+.r4-kinds a[aria-current]{background:var(--g-green);color:#fff}
+.r4-count{color:var(--g-soft)}.r4-count:not(:empty){margin-bottom:12px}
+.r4-all{margin-bottom:14px}
+.r4-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px;align-items:start}
+.r4-slot{min-width:0}.r4-exhibit{display:block}
+/* 960 x 600: the frame is part of the plate, the opening of the glass is 1.46% / 3.67% / 5.67% inside it */
+.r4-glass{position:relative;aspect-ratio:1.6;background:#343630 50%/100% 100%;overflow:hidden}
+.r4-animal{position:absolute;inset:3.67% 1.458% 5.667%;overflow:hidden}.r4-animal img{position:absolute;max-width:none;height:auto;filter:drop-shadow(0 3px 3px #0d120c80);translate:var(--glide,0) 0}
+.p-white .r4-animal img{filter:none}.p-water .r4-animal img{filter:drop-shadow(0 10px 10px #04202a66)}
+.r4-reflect{position:absolute;inset:3.67% 1.458% 5.667%;pointer-events:none;background:linear-gradient(116deg,#fff0 16%,#fff 18%,#fff0 24%,#fff0 71%,#fff9 74%,#fff0 77%);opacity:.07;transition:opacity .35s}
+.p-forest{background-image:url(../r4/forest-480.webp)}.p-sand{background-image:url(../r4/sand-480.webp)}.p-moss{background-image:url(../r4/moss-480.webp)}.p-water{background-image:url(../r4/water-480.webp)}.p-bed{background-image:url(../r4/bed-480.webp)}.p-litter{background-image:url(../r4/litter-480.webp)}.p-gravel{background-image:url(../r4/gravel-480.webp)}.p-wall{background-image:url(../r4/wall-480.webp)}.p-white{background-image:url(../r4/white-480.webp)}
+@media(min-width:701px){.p-forest{background-image:url(../r4/forest-960.webp)}.p-sand{background-image:url(../r4/sand-960.webp)}.p-moss{background-image:url(../r4/moss-960.webp)}.p-water{background-image:url(../r4/water-960.webp)}.p-bed{background-image:url(../r4/bed-960.webp)}.p-litter{background-image:url(../r4/litter-960.webp)}.p-gravel{background-image:url(../r4/gravel-960.webp)}.p-wall{background-image:url(../r4/wall-960.webp)}.p-white{background-image:url(../r4/white-960.webp)}}
+.r4-photo{position:relative;aspect-ratio:1.42;background:#e4e6dc}.r4-photo img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain}.white{background:#fff!important}
+.r4-label{padding:9px 2px 0}.r4-label>span,.r4-label b,.r4-label [lang],.r4-label small{display:block}.r4-label b{font-size:1rem;line-height:1.5}.r4-label :is([lang],small){font-size:.9rem;color:var(--g-soft);line-height:1.5;overflow-wrap:anywhere}
+[dir=rtl] .r4-label [lang]{text-align:right}[dir=ltr] .r4-label [lang]{text-align:left}
+.r4-exhibit img{transition:scale .35s var(--ease)}
+@media(hover:hover){.r4-exhibit:hover img{scale:1.04}.r4-exhibit:hover .r4-reflect{opacity:.2}.r4-exhibit:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.r4-kinds a:not([aria-current]):hover{background:#dce1d4}.r4-video:hover{color:#8d3d16}}
+.r4-finds{margin-top:40px}.r4-finds ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 24px;margin-top:14px}.r4-finds a{display:flex;align-items:center;gap:14px;min-height:64px}.r4-finds img{flex:none;width:64px;height:64px;object-fit:contain;background:#fff}.r4-finds a:hover span{text-decoration:underline;text-underline-offset:5px}.r4-finds span{line-height:1.5}
+.r4-note{font-size:.95rem;line-height:1.65;color:var(--g-soft);max-width:62ch;margin-top:30px}
+.r4-care-link{background:#385842;color:#f4f0e5;padding:clamp(40px,6vw,88px) var(--edge);display:flex;justify-content:space-between;align-items:center;gap:22px}.r4-care-link p{margin-top:12px}.r4-care-link .btn{background:#f4f0e5;color:#20352d}.r4-care-link h2{font-size:clamp(2rem,3.4vw,3.3rem)}
+/* opening: the mark, once a session, over a page that is already there */
+.r4-intro{display:none;position:fixed;inset:0;z-index:99;background:var(--g-ink);color:#f4f0e5;pointer-events:none;place-items:center}
+.r4-start .r4-intro{display:grid;animation:r4-out .85s both}.r4-intro-mark{display:grid;justify-items:center;gap:18px;animation:r4-mark .7s both}.r4-intro-mark i{width:112px;height:112px;border-radius:50%;background:#fff url(../img/logo.webp) 50% 3%/156px}.r4-intro-mark span{font:500 1.6rem/1 Plex,sans-serif;letter-spacing:.2em}
+@keyframes r4-out{0%,55%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes r4-mark{0%{opacity:0;transform:translateY(8px)}30%,100%{opacity:1;transform:none}}
+.r4-cursor{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;background:#fff url(../img/logo.webp) 50% 3%/39px;z-index:90;pointer-events:none;opacity:0;transition:opacity .15s}.r4-cursor.on{opacity:.9}
+/* one animal */
+.r4-detail{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);padding:clamp(104px,8vw,132px) var(--edge) 56px;align-items:center}
+.r4-detail-picture{background:#e4e6dc}.r4-detail-picture a{display:grid;place-items:center;height:clamp(340px,66svh,760px);padding:clamp(18px,3vw,52px);cursor:zoom-in}.r4-detail-picture img{width:100%;height:100%;min-height:0;object-fit:contain}
+.r4-detail-picture .small{display:grid;place-items:center;height:clamp(300px,56svh,620px)}.r4-detail-picture .small img{width:min(var(--w),80%);height:auto}
+.r4-crumb{display:flex;gap:0 20px}.r4-detail h1{font-size:clamp(2.2rem,3.6vw,4.2rem);line-height:1.35;margin:6px 0 0}[dir=ltr] .r4-detail h1{font-size:clamp(1.9rem,2.9vw,3.4rem);line-height:1.15}
+.r4-detail h1 :is(b,span){display:block;font-weight:400}.r4-detail h1 b *{text-decoration:none}.r4-detail h1 .age{display:block;font:400 1.15rem/1.6 Plex,sans-serif;color:var(--g-soft)}.r4-detail h1 .age s,.r4-detail h1 b>s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.r4-detail h1 span{font:400 1.15rem/1.6 Plex,sans-serif;color:var(--g-soft);margin-top:8px}[dir=rtl] .r4-detail h1 span{text-align:right}[dir=ltr] .r4-detail h1 span{text-align:left;font-size:1.25rem}
+.r4-detail-text>p{margin-top:12px}.r4-detail .btn{background:var(--g-green);color:#fff}.r4-detail .btn:hover{background:#8d3d16}.r4-detail .row{margin-top:20px}
+.r4-facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:26px;padding-top:18px;border-top:1px solid var(--g-line)}.r4-facts dt{color:var(--g-soft);font-size:.95rem}.r4-facts dd{font-weight:500}.r4-detail .r4-note{margin-top:18px}
+.r4-detail-nav{grid-column:1/-1;border-top:1px solid var(--g-line);display:grid;grid-template-columns:1fr auto 1fr;gap:18px;padding-top:18px}.r4-detail-nav a{min-height:48px;line-height:1.5}.r4-detail-nav :is(span,em){display:block;font-style:normal;color:var(--g-soft);font-size:.95rem}[dir=rtl] .r4-detail-nav em{text-align:start;direction:rtl}.r4-detail-nav .back{align-self:center;display:flex;align-items:center;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.r4-detail-nav [rel=next]{text-align:end;grid-column:3}[dir=rtl] .r4-detail-nav [rel=next] em{text-align:end}.r4-detail-nav a:hover b{color:#8d3d16}
+.r4-zoom{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#e4e6dc;color:#20352d}.r4-zoom-pan{width:100%;height:100%;overflow:auto;display:grid;place-items:safe center;cursor:zoom-out;overscroll-behavior:contain;outline-offset:-4px}.r4-zoom img{max-width:none;width:max(min(100vw,100svh*1.4),70vw);height:auto;user-select:none;-webkit-user-drag:none}.r4-zoom-close{position:fixed;z-index:1;top:18px;inset-inline-end:18px;min-height:48px;padding:0 22px;background:#20352d;color:#fff;border-radius:2px}
+@media(min-width:1800px){.r4-cases{grid-template-columns:repeat(5,minmax(0,1fr))}.r4-gallery,.r4-detail{padding-inline:max(var(--edge),calc((100vw - 2200px)/2))}}
+@media(min-width:2500px){.r4-cases{grid-template-columns:repeat(6,minmax(0,1fr))}.r4-gallery,.r4-detail{padding-inline:max(var(--edge),calc((100vw - 2840px)/2))}}
+@media(max-width:1000px){.r4-cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}}
+@media(max-width:820px){.r4-detail{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:88px}.r4-detail-picture{margin-inline:calc(var(--edge)*-1)}.r4-detail-picture a{height:min(48svh,96vw)}.r4-detail-nav{grid-template-columns:1fr 1fr}.r4-detail-nav .back{grid-column:1/-1;grid-row:2;justify-content:center}.r4-detail-nav [rel=next]{grid-column:2}.r4-zoom img{width:max(170vw,100svh*.7)}}
+@media(max-width:700px){.r4-gallery{padding-top:88px}.r4-heading,.r4-filter,.r4-care-link{flex-direction:column;align-items:stretch}.r4-care-link .btn,.r4-video{align-self:start}.r4-heading{padding-bottom:12px;gap:6px}.r4-heading h1{font-size:clamp(2.3rem,11vw,2.8rem)}[dir=ltr] .r4-heading h1{font-size:clamp(1.95rem,9vw,2.4rem)}.r4-heading p{margin-top:10px;line-height:1.6}.r4-directory{padding-top:12px}.r4-filter{gap:2px}.r4-filter h2{font-size:1.75rem}.r4-search{width:100%}
+.r4-kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge)}.r4-kinds a{flex:none;padding-inline:13px;white-space:nowrap}.r4-cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.r4-label b{font-size:.95rem}}
+.r4-zoom-pan.tall{padding-block:84px 24px}
+@media(max-width:360px){.r4-kinds a{padding-inline:9px}}
+@media(max-height:560px) and (min-width:821px){.r4-detail-picture a{height:max(76svh,260px)}}
+@media(prefers-reduced-motion:reduce){.r4-intro,.r4-cursor{display:none!important}.r4-animal img{translate:none!important}}
+
+/* /atlas/: animals on paper, in rows of one height, each as wide as it is */
+.r4-atlas .r4-cases{--h:clamp(170px,15.5vw,290px);display:flex;flex-wrap:wrap;gap:clamp(38px,4.4vw,78px) clamp(26px,3.6vw,68px);align-items:end}
+.r4-atlas .r4-slot{flex:var(--r) 1 auto;width:calc(var(--h)*var(--r));min-width:min(200px,42vw);max-width:min(100%,calc(var(--h)*var(--r)*1.45 + 40px))}
+.r4-atlas .r4-slot:nth-child(9n+4),.r4-atlas .r4-slot:nth-child(13n+1){--h:clamp(200px,20vw,370px)}
+.r4-plate{display:flex;align-items:flex-end;justify-content:flex-start}.r4-plate img{display:block;width:min(100%,calc(var(--mh,calc(var(--h)*1.18))*var(--r)));height:auto}.r4-plate:not(.held):not(.white) img{filter:drop-shadow(0 7px 7px #3a35291f)}.r4-plate.held{border:9px solid #a97c4c}.r4-plate.held img{width:100%}
+.r4-atlas .r4-label{border-top:1px solid var(--g-line);margin-top:14px}.r4-atlas .r4-plate .nophoto{min-height:120px}
+@media(max-width:700px){.r4-atlas .r4-cases{--h:27vw;gap:34px 7%;justify-content:space-between}.r4-atlas .r4-slot{width:45%;min-width:0;flex:1 1 45%;max-width:100%}.r4-atlas .r4-slot:nth-child(7n+1){--h:60vw;flex-basis:100%}.r4-plate{--mh:44vw}.r4-atlas .r4-slot:nth-child(7n+1) .r4-plate{--mh:62vw}}
+
+@media(max-width:350px){[dir=rtl] .r4-detail h1{font-size:1.85rem}}
+
+/* R7: a line about the animal, and the shop's own picture of this very listing beside its tank */
+.r4-lead{color:var(--g-soft);max-width:34rem;line-height:1.75}.r4-shop{grid-column:1/-1;display:flex;align-items:end;gap:18px;border-top:1px solid var(--g-line);padding-top:24px}.r4-shop img{width:min(100%,680px);height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;padding:clamp(18px,2.4vw,36px);margin-inline:auto}

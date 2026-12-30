@@ -1,0 +1,58 @@
+/* R8. The phone's tour: the exhibition over the whole screen, the name of the animal, and nothing else. Computers never see this file's work: everything hangs on html.mob */
+html:not(.mob) :is(.mt,.mob-only){display:none!important}
+.mob .expo,.mob .expo-again,.mob .lt-foot{display:none}
+.mt{position:relative;background:#5b5f54;color:#fff;height:calc(100vh + (var(--n) - 1)*70vh);height:calc(100lvh + (var(--n) - 1)*70svh)}
+.mt-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;contain:strict;background:#5b5f54}
+.mt-svh{position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden}
+.mt-view{position:absolute;inset:0;overflow:hidden;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mt-pic{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform,opacity;backface-visibility:hidden;contain:strict}.mt-pic :is(img,canvas){display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+.mt-pic .mt-soft{position:absolute;inset:0;will-change:opacity}.mt-pic .mt-soft[hidden]{display:none}
+/* a photograph that must be smaller than the screen, so that its animal stays whole: its own colours lie behind it */
+.mt-pic:is(.mt-in-x,.mt-in-y){contain:layout size}.mt-pic .mt-back{position:absolute;z-index:-1;max-width:none;filter:brightness(.72)}.mt-in-x>canvas:not(.mt-back){-webkit-mask:linear-gradient(to right,#0000,#000 12px,#000 calc(100% - 12px),#0000);mask:linear-gradient(to right,#0000,#000 12px,#000 calc(100% - 12px),#0000)}.mt-in-y>canvas:not(.mt-back){-webkit-mask:linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000);mask:linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000)}.mt-in-x.mt-in-y>canvas:not(.mt-back){-webkit-mask:linear-gradient(to right,#0000,#000 12px,#000 calc(100% - 12px),#0000),linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000);-webkit-mask-composite:source-in;mask:linear-gradient(to right,#0000,#000 12px,#000 calc(100% - 12px),#0000),linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000);mask-composite:intersect}
+.mt-first{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}@media not all and (min-aspect-ratio:1){.mt-first{object-position:50% 0}}/* the emblem over the door stays clear of the bar */
+/* Only the ground under the words is darkened: a short veil that hangs on the words themselves (as high as they are, and no higher), and one behind the head. The shop above stays as bright as it is */
+.mt-head::before,.mt-foot::before{content:"";position:absolute;z-index:-1;pointer-events:none}.mt-head::before{inset:0 0 auto;height:calc(88px + env(safe-area-inset-top));background:linear-gradient(#161815a6,#16181599 52px,#16181500)}
+.mt-foot::before{inset:-46px 0 -200px;background:linear-gradient(#16181500,#16181526 14px,#16181580 38px,#1618159c 56px)}
+.mt-head{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 16px 0;pointer-events:none}.mt-head>*{pointer-events:auto}
+.mt-logo{flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#fff url(../img/logo.webp) 50% 3%/62px}
+.mt-ways a,.mt-ways button{white-space:nowrap}.mt-menu{width:48px;height:48px;display:grid;place-items:center;margin-inline-end:-8px;color:#fff}
+.mt-foot{position:absolute;z-index:2;inset-inline:0;bottom:calc(100lvh - 100svh);bottom:calc(100lvh - 100dvh);padding:0 20px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:end;pointer-events:none}.mt-foot :is(a,button){pointer-events:auto}
+/* the name and the button of the details share one row */
+.mt-words{display:contents}.mt-begin,.mt-name{grid-column:1/-1}.mt-line{grid-column:1;align-self:center;margin-top:4px}.mt-more{grid-column:2;margin-top:4px}.mt-name{grid-column:1;align-self:center}.mt-offer .mt-name{grid-column:1/-1}.mt-title,.mt-name{font:400 clamp(1.3rem,6.4vw,2.1rem)/1.35 Messiri,serif;text-wrap:balance;overflow-wrap:anywhere;animation:none!important}.mt-title{font-size:clamp(2rem,9.6vw,3.1rem);line-height:1.25}.mt-line,.mt-hint{font-size:1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}[dir=rtl] .mt-line{text-align:right}[dir=ltr] .mt-line{text-align:left}
+.mt-more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffffb3;border-radius:2px;white-space:nowrap}.mt-more:active{background:#fff;color:#20352d}
+/* one thin line says how far the visitor is, and at its end stands the way out */
+.mt-bar{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:4px;margin-bottom:-12px}.mt-bar span{flex:1;height:2px;background:#ffffff57;overflow:hidden}.mt-bar i{display:block;height:100%;background:#fff;transform:scaleX(.05);transform-origin:left;transition:transform .5s cubic-bezier(.3,0,.2,1)}[dir=rtl] .mt-bar i{transform-origin:right}.mt-skip{min-height:44px;display:flex;align-items:center;font-size:1rem;white-space:nowrap}
+.mt-lost{position:absolute;z-index:2;inset-inline:0;top:38%;display:grid;justify-items:center;gap:12px;text-align:center}.mt-lost p{padding:2px 14px;background:#161815b3;font-size:1.125rem}.mt-lost button{min-height:48px;padding:0 24px;background:#f1eee5;color:#20352d;border-radius:2px;font-weight:500}
+/* where a school is meant, the way to ask stands in place */
+.mt-ask{grid-column:1/-1;margin-top:14px;min-height:50px;background:#f1eee5;color:#20352d}.mt-ask:active{background:#fff;color:#8d3d16}
+/* held upright, the offer stands beside the button of the details, which keeps its place at every stop; the sentence above them has the whole width */
+@media not all and (min-aspect-ratio:1){.mt-offer .mt-line{grid-column:1/-1}.mt-offer .mt-ask{grid-column:1;order:1;margin-top:12px;min-height:44px;padding:0 10px;white-space:nowrap}.mt-offer .mt-more{order:2}.mt-offer .mt-bar{order:3}}
+.mt :focus-visible{outline-color:#fff}
+/* the site's own bars come back where the tour ends */
+.mob:not(.mt-past) .home>:is(.top,.thumb){opacity:0;visibility:hidden}.mob .home>:is(.top,.thumb){transition:opacity .25s}
+/* held sideways: the words beside the animal */
+@media(max-width:350px){.mt-line{-webkit-line-clamp:4}}
+@media(min-aspect-ratio:1){.mt{height:calc(100lvh + (var(--n) - 1)*100svh)}/* the first view has the trip as its button: the head is shorter there and leaves the emblem over the door free */.mt-start .mt-trip{display:none}
+/* the words stand on that side of the screen where the animal is not (.mt-side-l, .mt-side-r, set by js/tour.js); the veil is strongest at their own edge and gone before the middle, and never up to the ceiling */
+.mt-begin,.mt-name,.mt-line,.mt-more{grid-column:1}.mt-line,.mt-more{margin-top:0}
+.mt-head{inset-inline:auto;right:0;width:max-content;min-width:31%;gap:6px;padding-inline:max(14px,env(safe-area-inset-right)) 0}.mt-ways{gap:5px}.mt-map,.mt-trip{padding:0 5px}.mt-logo{width:40px;height:40px;background-size:57px}.mt-foot{inset-inline:auto;right:0;width:31%;grid-template-columns:minmax(0,1fr);gap:8px;padding-inline:max(14px,env(safe-area-inset-right)) 0}
+[dir=ltr] :is(.mt-head,.mt-foot){padding-inline:0 max(14px,env(safe-area-inset-right))}
+.mt-side-l :is(.mt-head,.mt-foot){right:auto;left:0;padding-inline:0 max(14px,env(safe-area-inset-left))}[dir=ltr] .mt-side-l :is(.mt-head,.mt-foot){padding-inline:max(14px,env(safe-area-inset-left)) 0}
+.mt-start .mt-foot{width:36%}.mt-title{font-size:clamp(1.4rem,3.4vw,2.6rem)}.mt-name{font-size:clamp(1.3rem,2.9vw,2.4rem)}.mt-more{justify-self:start}.mt-bar{margin-top:0}
+.mt-foot::before{inset:-40px 0 -200px -60px;-webkit-mask:linear-gradient(to left,#000 calc(100% - 110px),#0000);mask:linear-gradient(to left,#000 calc(100% - 110px),#0000)}.mt-head::before{inset:0 0 auto -60px;height:78px;-webkit-mask:linear-gradient(to left,#000 calc(100% - 110px),#0000);mask:linear-gradient(to left,#000 calc(100% - 110px),#0000)}
+/* name, button and way out keep to the outer edge, away from the animal */
+[dir=rtl] .mt-side-l .mt-name{text-align:left}[dir=ltr] .mt-side-r .mt-name{text-align:right}:is([dir=rtl] .mt-side-l,[dir=ltr] .mt-side-r) .mt-more{justify-self:end}:is([dir=rtl] .mt-side-r,[dir=ltr] .mt-side-l) .mt-bar{flex-direction:row-reverse}
+.mt-side-l .mt-foot::before{inset:-40px -60px -200px 0}.mt-side-l .mt-head::before{inset:0 -60px auto 0}.mt-side-l :is(.mt-foot,.mt-head)::before{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 110px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 110px),#0000)}}
+/* the menu: a few places of the shop, and the walk in three dimensions for whoever asks for it */
+.mob .sheet{overflow-y:auto}.mob .sheet[open]{justify-content:flex-start}.mob .sheet nav{margin-top:auto}.mob .sheet nav a{font-size:clamp(1.7rem,8vw,2.5rem)}.mob .sheet .mob-only [data-view]{display:flex}.mob .sheet .ways{display:none}.mob .sheet .mob-only{flex-wrap:wrap;justify-content:flex-start;gap:0 22px;margin-top:14px;border-top:1px solid #babfb0;padding-top:8px}
+/* below the tour: search and categories, no second list of the same ninety-five; shorter gaps */
+.mob #animals .lt-rooms{display:none}.mob #animals.found .lt-rooms{display:block}
+/* ---- the details of a stop ---- */
+.about{border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#f1eee5;color:#20352d;overscroll-behavior:contain}
+.about[open]{display:block;overflow-y:auto;padding:max(10px,env(safe-area-inset-top)) var(--edge) calc(28px + env(safe-area-inset-bottom))}
+.about>[data-close]{min-height:48px;position:sticky;top:0;z-index:1;width:calc(100% + var(--edge)*2);margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);background:#f1eee5}
+.about h2{font-size:clamp(2rem,9vw,3rem);line-height:1.35;outline:0;margin-top:6px}#floor-t{outline:0}[dir=ltr] .about h2{line-height:1.15}.about-line{font-size:1.125rem;margin-top:4px}
+.about section{margin-top:20px}.about section+section{margin-top:38px}.about img{width:calc(100% + var(--edge)*2);max-width:none;margin-inline:calc(var(--edge)*-1);height:auto;object-fit:contain}.about h3{margin-top:14px}
+.about li{border-top:1px solid #babfb0}.about li>*{display:grid;padding:12px 0;gap:1px}.about li b{font-size:1.15rem}.about li :is(span,i){color:#4d6155;text-align:start}[dir=rtl] .about li :is(span,i){text-align:right}[dir=ltr] .about li :is(span,i){text-align:left}.about li em{font-style:normal;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;margin-top:4px}.about ul{margin-top:14px}
+.about-wow{border-top:1px solid #babfb0;padding-top:14px;line-height:1.8;text-wrap:pretty}.about>.btn{margin-top:30px;width:100%}
+@media(min-aspect-ratio:1){.about section{display:grid;grid-template-columns:46% 1fr;gap:0 28px;align-content:start}.about section>img{grid-column:1;grid-row:1/9;width:100%;margin:0}.about section>:not(img){grid-column:2}.about>.btn{width:auto}}

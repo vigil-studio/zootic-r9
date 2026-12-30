@@ -1,0 +1,47 @@
+/* The table of the home page, seen by a person standing over it. The plate is rendered (work/blender/rooms2.py, laptop.py) and crawler.js lays the prints on its boards, and the store's picture on the laptop's screen, with the same camera:
+   .hi = wide screens, words beside the table; .lo = upright screens, words in front of it. Without JS: the plate, then one print after another. */
+.p-crawl{background:#ece9df}.game{position:relative}
+.room{position:relative;overflow:clip;padding:112px var(--edge) 80px}
+.table{position:absolute;inset:0 0 auto;height:100svh}.table img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}[dir=ltr] .table{transform:scaleX(-1)}.near,.lap{display:none}
+.open,.it,.says{position:relative}.open{max-width:26rem}.open p{margin:12px 0 22px}
+.it{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,24rem);gap:clamp(28px,6vw,96px);align-items:center;margin-top:90px}
+.print{display:block;position:relative}.print img{width:100%;height:auto}.shade{display:none}
+.says p{margin:10px 0 22px}.says h2 a:active{color:var(--lamp)}@media(hover:hover){.says h2 a:hover{color:var(--lamp)}}.code{margin-top:30px}.code p{margin:6px 0 4px}
+@media(max-aspect-ratio:11/10){.table img{object-position:50% 0}}
+@media(max-width:760px){.it{display:block;margin-top:44px}.says{padding-top:24px}}
+.cam .game{height:var(--h,480vh)}.cam .room{position:sticky;top:0;height:calc(100svh - var(--bar));padding:0}
+.cam .it{position:static;display:block;margin:0}
+html.cam :is(.table,.lap){position:absolute;display:block;inset:auto;left:0;top:0;width:var(--pw);height:var(--ph);transform-origin:0 0}.cam .table img{object-fit:fill}
+/* the same boards rendered closer, for the moment the visitor leans over the laptop; and the laptop cut out, because the prints lie behind it */
+.cam .near{display:block;position:absolute;background:0 0/100% 100% no-repeat;opacity:0;transition:opacity .3s}.cam .near.in{opacity:1}
+.cam .lap{z-index:2;pointer-events:none}.lap::before{content:"";position:absolute;background:0 0/100% 100% no-repeat}
+.hi .near{left:28%;top:36%;width:56%;height:60%}.lo .near{left:26%;top:27%;width:48%;height:39%}
+.hi .near.in{background-image:url(../art/table-near.webp)}.lo .near.in{background-image:url(../art/table-m-near.webp)}
+/* the closer view melts into the plate at its rim */
+.cam .near{-webkit-mask:linear-gradient(90deg,#0000,#000 6% 94%,#0000),linear-gradient(#0000,#000 6% 94%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 6% 94%,#0000) intersect,linear-gradient(#0000,#000 6% 94%,#0000)}
+.hi .lap::before{left:39.389%;top:42.617%;width:20.417%;height:40.938%;background-image:url(../art/laptop.webp)}.lo .lap::before{left:30.616%;top:37.714%;width:37.870%;height:24.619%;background-image:url(../art/laptop-m-400.webp)}.lo .lap.in::before{background-image:url(../art/laptop-m.webp),url(../art/laptop-m-400.webp)}
+.cam .print,.cam .shade{position:absolute;left:0;top:0;width:var(--w);height:var(--hh);margin:calc(var(--hh)/-2) 0 0 calc(var(--w)/-2)}.cam .print img{height:100%}
+/* on a phone the lit boards pass under the header when the visitor leans in: there they fall into shade */
+@media(max-width:1000px){.cam .room::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:118px;background:linear-gradient(rgb(236 233 223/.9) 52%,#ece9df00);opacity:var(--lean,0);pointer-events:none}}
+/* the screen: the store's picture, whole, on the black of the glass */
+.cam [data-k="2"] .print{overflow:hidden;background:#000;z-index:2}.cam [data-k="2"] .print::before,.cam [data-k="2"] .shade{display:none}.cam [data-k="2"] .print img{position:absolute;max-width:none;width:auto;height:132%;left:50%;top:-18%;transform:translateX(-50%)}
+/* board thickness, seen when it lies down */
+.cam .print::before{content:"";position:absolute;inset:0;background:#2a221a;transform:translateZ(-5px)}.cam .print{transform-style:preserve-3d}
+.cam .print::after{content:"";position:absolute;inset:0;background:#070c0e;opacity:var(--dim,0);transition:opacity .3s}
+.cam .shade{display:block;background:#0b0502;filter:blur(var(--bl,8px));opacity:var(--so,.6)}
+.cam .open,.cam .says{text-wrap:pretty;position:absolute;z-index:4;inset-inline-start:var(--edge)}
+.cam .says{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.cam .on .says{opacity:1;visibility:visible}
+.hi :is(.open,.says){top:50%;transform:translateY(-50%);width:min(25rem,29vw)}.hi .open h1{font-size:clamp(2.2rem,3.7vw,4rem)}
+.lo :is(.open,.says){top:calc(var(--yf) + 24px);inset-inline-end:var(--edge)}.lo .open h1{font-size:min(2.5rem,10vw)}.lo .says h2{font-size:2rem}.lo .open p{margin:6px 0 18px}.lo .says p{margin:4px 0 16px;line-height:1.6}
+/* the code line shares the row of the one button */
+.lo .says{display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:center}.lo .says>*,.lo .code>p{grid-column:1/-1}.lo .says>.btn{grid-column:1;order:1}.lo .code{display:contents}.lo .code h3{display:none}.lo .code>.tlink{grid-column:2;order:1;justify-self:start}.lo .code>p{order:2;margin:12px 0 0;font-size:1rem}
+.lo .table{-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+/* at the end the footer rises over the room; the room itself never slides under the header */
+.cam .foot{z-index:5}.cam:not(.past) .top.solid{background:none}
+@media(max-height:480px){.hi :is(.open,.says){top:calc(50% + 26px)}.hi .says h2,.hi .open h1{font-size:1.7rem}.hi .says p{margin:2px 0 8px;font-size:1rem;line-height:1.5}.hi .says{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center;width:33vw}.hi .says>*,.hi .code>p{grid-column:1/-1}.hi .says>.btn{grid-column:1;order:1;padding-inline:16px}.hi .code{display:contents}.hi .code h3{display:none}.hi .code>.tlink{grid-column:2;order:1}.hi .code>p{order:2}.hi .open p{margin:4px 0 12px}}
+
+@media(max-width:340px){.lo .says{column-gap:14px}.lo .says>.btn{padding-inline:16px}.lo .code>.tlink{white-space:nowrap}}
+/* without the script the plate is a picture of its own: the prints begin below it */
+html:not(.cam) .open{min-height:calc(100svh - 150px)}@media(max-aspect-ratio:11/10){html:not(.cam) .open{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:var(--bar)}}
+/* the lamp of the room hangs behind the language link on a wide screen */
+@media(min-width:1001px){.cam .top .lang{background:#f1eee5;padding-inline:14px;border-radius:2px}}

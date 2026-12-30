@@ -1,0 +1,18 @@
+/* The front of the shop across the page, uncovered; the words and the facts stand on paper under it. */
+.come{--head:88px;padding-top:var(--head);background:var(--night)}
+/* a wide window: the two signs, the emblem and the doorstep are never cut, whatever its height */
+.door{display:block;height:clamp(33vw,100svh - var(--head) - 350px,50vw);background:#1b1a1c}.door img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.ask{padding:30px var(--edge) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(28px,5vw,90px);align-items:end}.ask h1{font-size:clamp(2.2rem,3.4vw,3.8rem)}.ask>p{margin-top:8px;max-width:38rem;text-wrap:pretty}.ask>:is(h1,p){grid-column:1}.ask>.day{grid-column:2;grid-row:1}.ask>.btn{grid-column:2;grid-row:2;justify-self:start}
+.day{border:0;margin:0 0 20px;padding:0}.day legend{padding:0;color:var(--mist)}.day label{display:inline-flex;position:relative;margin-inline-end:24px;cursor:pointer}.day input{position:absolute;opacity:0;width:44px;height:44px}.day span{min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.day :checked+span{color:var(--lamp);border-color:var(--lamp)}.day :focus-visible+span{outline:3px solid var(--lamp);outline-offset:4px}
+.day label:active span{color:var(--lamp)}@media(hover:hover){.day label:hover span{color:var(--lamp)}}.ask .day{margin:0 0 14px}
+.low{padding:30px var(--edge) 40px}.low dl{display:flex;flex-wrap:wrap;gap:14px clamp(28px,5vw,90px);border-top:1px solid #babfb0;padding-top:18px}.low dt{color:var(--mist);line-height:1.3;font-size:1rem}.low dd{margin:0}
+@media(min-width:2000px){.come{--head:102px}}
+/* low windows and a phone held sideways: the whole front beside the words */
+@media(min-aspect-ratio:11/10) and (max-height:700px){.come{display:grid;grid-template-columns:minmax(0,1fr) 54vw;align-items:start}.door{grid-column:2;grid-row:1/3;height:27vw}.ask{display:block;grid-column:1;grid-row:1;padding-top:0;padding-inline-end:28px}.ask h1{font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.25}.ask>p{margin:4px 0 8px}.ask .day{margin:0 0 6px}.day label{margin-inline-end:18px}.low{grid-column:1/-1;padding-top:22px}}
+@media(max-height:480px) and (max-width:1000px){.come{--head:56px}.ask>p{line-height:1.45;font-size:1rem}.ask .btn{min-height:44px;padding-block:7px}.day legend{line-height:1.3}}
+/* upright */
+@media(max-aspect-ratio:11/10){.door{height:50vw}.ask{display:block;padding-top:20px}.ask>p{margin:6px 0 12px;max-width:34rem}.ask .btn{min-width:min(100%,20rem)}.low dl{display:grid;gap:14px}}
+@media(max-width:620px){.come{--head:70px}.ask h1{font-size:clamp(1.9rem,9vw,2.8rem)}.day label{margin-inline-end:20px}.low{padding-bottom:44px}}
+/* a tall phone gets the upright picture: from the emblem down to the step before the door */
+@media(max-width:620px) and (max-aspect-ratio:11/10) and (min-height:700px){.door{height:clamp(84vw,100svh - var(--head) - var(--bar) - 300px,122vw)}.door img{object-position:50% 16%}}
+@media(max-width:340px){.day label{margin-inline-end:12px}.ask>p{font-size:1rem;line-height:1.5}.ask .day{margin-bottom:6px}}

@@ -1,0 +1,62 @@
+/* One wall in centimetres: --u is one centimetre. Wide screens get a camera (art.js), phones and no-JS get the wall itself as a native sideways scroller. */
+.p-art{--u:max(4px,min(.72svh,1.02vw));background:#e9e6db}
+.gal{position:relative}.stage{background:linear-gradient(#efede4,#e6e3d7)}.stage{position:relative;height:100svh;min-height:560px;overflow:clip}
+.intro{position:absolute;z-index:3;inset-inline-start:var(--edge);bottom:max(9svh,56px);max-width:19rem}.intro h1{font-size:var(--h2)}.intro p{margin-top:10px}
+.run{position:absolute;inset:0;overflow:auto hidden;scrollbar-width:none}
+.wall{position:absolute;inset-block-start:0;inset-inline-start:0;height:100%;width:calc(var(--len)*var(--u))}
+.wall ol{position:static}.wall li{position:absolute;top:47%;inset-inline-start:calc(var(--s)*var(--u));width:0;height:0}
+.wall li>*{position:absolute}
+.cv{width:calc(50*var(--u));height:calc(76.5*var(--u));left:calc(-25*var(--u));top:calc(-38.25*var(--u));display:block}.cv img{width:100%;height:100%}
+.cv::after{content:"";position:absolute;inset:0;background:#e9e6db;opacity:calc(var(--dim,0)*.55);pointer-events:none}
+.pool{width:calc(58*var(--u));height:calc(84*var(--u));left:calc(-27*var(--u));top:calc(-39*var(--u));background:#3b3a2c;filter:blur(calc(2.6*var(--u)));opacity:calc(.12 + .30*var(--lit,1));translate:calc(2.4*var(--u)) calc(2.6*var(--u));pointer-events:none}
+.fix{display:none}.cv,.tag{z-index:1}
+.tag{top:calc(43*var(--u));left:calc(-25*var(--u));width:calc(50*var(--u));display:flex;justify-content:space-between;align-items:baseline;gap:0 16px;flex-wrap:wrap}
+.tag h2{font-size:clamp(1.35rem,2.6svh,1.75rem);line-height:1.35}.tag h2 a{display:inline-flex;align-items:center;min-height:44px}.tag h2 a:active{color:var(--lamp)}@media(hover:hover){.tag h2 a:hover{color:var(--lamp)}}
+.floor{display:none}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(22rem,100% - 2*var(--edge));margin:0 auto}.turn[hidden]{display:none}.turn .tlink{min-width:72px;justify-content:center}.turn :disabled{opacity:.35;pointer-events:none}.turn p{white-space:nowrap}
+.near{border:0;padding:0;margin:0;background:none;color:var(--bone);max-width:none;max-height:none}.near:not([open]){display:none}.near::backdrop{background:none}
+.near .step{margin-top:22px}.near .panel h2{font-size:var(--h2);line-height:1.3}.near .panel p{margin:8px 0 22px}
+@media(min-width:761px){
+.cam .turn{display:none}
+.cam .gal{height:var(--h,700vh)}.cam .stage{position:sticky;top:0;perspective:var(--P)}
+.cam .run{overflow:visible;inset:0;transform-style:preserve-3d}.cam .wall,.cam .wall ol,.cam .wall li{transform-style:preserve-3d}
+.cam .wall{left:50%;right:auto;top:50%;height:0;width:0;transform-origin:0 0}
+.cam .wall li{top:0;left:calc(var(--s)*var(--u)*var(--dir));right:auto}
+.cam .cv{transform:translateZ(calc(2*var(--u)))}.cam .fix{transform:translateZ(calc(20*var(--u)))}
+.cam .run{pointer-events:none}.cam .cv,.cam .tag a{pointer-events:auto} /* the empty plane of the scroller must not catch clicks meant for a wall behind it */
+/* the floor meets the wall 150 cm under the middle of the canvases; an eighth of its size, enlarged, because it carries only light */
+.cam .floor{display:block;position:absolute;left:0;top:calc(150*var(--u));width:calc(175*var(--u));height:calc(60*var(--u));transform-origin:0 0;transform:scaleX(var(--dir)) rotateX(90deg) scale(8);background:linear-gradient(#8d8a79 0 .5%,#cfcabb 1.2%,#d9d5c7 14%,#e2decf 46%,#e9e6db)}
+.cam .intro{bottom:auto;top:50%;transform:translateY(-40%)}
+.cam:not(.past) .top.solid{background:none}.cam .top{transition:opacity .4s}.near-on .top{opacity:0;visibility:hidden}
+.cam .tag{transition:opacity .4s}.near-on .tag,.near-on .intro{opacity:0!important;visibility:hidden}
+.cam .near[open]{position:fixed;inset:0;width:100%;height:100%;display:block}.cam .near>img{display:none}.cam .near .panel{position:absolute;inset-inline-start:var(--edge);bottom:11svh;width:min(25rem,34vw)}
+.near-on li:not(.on)>*{opacity:0!important;pointer-events:none}.near-on li>*{transition:opacity .5s}
+}
+html:not(.cam) .near[open]{position:fixed;inset:0;width:100%;height:100%;display:flex;gap:5vw;align-items:center;justify-content:center;background:#e9e6db;padding:24px var(--edge)}html:not(.cam) .near>img{height:min(92svh,1209px);width:auto}
+/* phone: the wall runs sideways under the thumb; about a seventh of the next canvas always shows, and the count and the two steps stand at the thumb */
+.p-art{--pt:calc(50vw + 17.5*var(--u))}
+@media(max-width:760px) and (orientation:portrait){
+.p-art{--u:max(1.02vw,min(1.32vw,calc((100svh - var(--bar) - 406px)/76.5)))}
+.stage{height:auto;min-height:0;padding-bottom:10px}
+.intro{inset:72px 0 auto;max-width:none;padding:0 var(--edge)}.intro h1{font-size:2.1rem}.intro p{margin-top:2px;line-height:1.45;max-width:21rem}[dir=ltr] .intro p{margin-top:8px}
+.run{position:relative;inset:auto;height:calc(76.5*var(--u) + 348px);scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.wall{width:calc(10*var(--pt) + 100vw)}
+.wall li{top:calc(38.25*var(--u) + 254px);inset-inline-start:calc(50vw + var(--k)*var(--pt))}
+.wall li::before{content:"";position:absolute;width:2px;height:2px;scroll-snap-align:center}
+
+.tag{top:calc(38.25*var(--u) + 4px);display:grid;gap:0;align-content:start}.tag h2{font-size:min(1.5rem,5.6*var(--u));white-space:nowrap}[dir=ltr] .tag h2{font-size:max(.9rem,min(1.2rem,3.9*var(--u)))}.tag .tlink{justify-self:start}
+html:not(.cam) .near[open]{display:block;overflow:auto;padding:0 0 calc(20px + env(safe-area-inset-bottom))}html:not(.cam) .near>img{width:100%;height:auto}.near .panel{padding:14px var(--edge) 0}.near .panel p{margin:2px 0 14px}.near .step{margin-top:8px}
+}
+/* a phone on its side: words and steps in one column, the canvases sized from the height beside them */
+@media(max-height:480px) and (orientation:landscape){
+.p-art{--u:calc((100svh - var(--bar) - 132px)/76.5);--pt:calc(66*var(--u))}
+.stage{height:calc(100svh - var(--bar));min-height:236px}
+.intro{inset-block:auto 58px;inset-inline-start:var(--edge);width:calc(34vw - var(--edge));max-width:none}.intro h1{font-size:1.7rem}.intro p{margin-top:2px;font-size:1rem;line-height:1.5}
+.run{inset:0;inset-inline-start:34vw;-webkit-mask:linear-gradient(to left,#0000,#000 9%);mask:linear-gradient(to left,#0000,#000 9%);scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.wall{width:calc(10*var(--pt) + 66vw)}.wall li{top:calc(38.25*var(--u) + 84px);inset-inline-start:calc(27*var(--u) + 44px + var(--k)*var(--pt))}
+.wall li::before{content:"";position:absolute;width:calc(54*var(--u) + 80px);height:2px;left:calc(-27*var(--u) - 40px);scroll-snap-align:start}
+.tag{top:calc(38.25*var(--u));left:calc(-33*var(--u));width:calc(66*var(--u));justify-content:center}.tag h2{font-size:1.05rem;white-space:nowrap}[dir=ltr] .tag h2{font-size:.9rem}.tag .tlink{display:none}
+[dir=ltr] .run{-webkit-mask-image:linear-gradient(to right,#0000,#000 9%);mask-image:linear-gradient(to right,#0000,#000 9%)}
+.turn{position:absolute;bottom:8px;inset-inline-start:var(--edge);width:calc(34vw - var(--edge));gap:4px}.turn .tlink{min-width:56px}
+}
+@media(min-width:761px) and (min-height:481px){html:not(.cam) .turn{position:absolute;z-index:3;bottom:24px;inset-inline-start:var(--edge)}}

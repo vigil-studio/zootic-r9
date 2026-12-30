@@ -1,0 +1,12 @@
+// The hall out of focus. While a photograph comes or goes, the walk is drawn into a picture of its own and laid on the screen softened: a little at first, then so far that nothing in it can be read.
+import * as T from '../expo/three.js?v=6ecd1f48';
+const VS=`varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+// points on a disc, the near ones counting more; each is read from the smaller copy of the picture that fits the distance between them, so that no grain is seen
+const FS=`precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 px; uniform float r,lod; void main(){ if(r<=0.){gl_FragColor=vec4(texture2D(t,v).rgb,1.);return;} vec4 s=vec4(0.); float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*.6; for(int i=0;i<N;i++){ float k=(float(i)+.5)/float(N),d=sqrt(k),w=exp(-2.*k),g=float(i)*2.3999632+a; s+=vec4(textureLod(t,v+vec2(cos(g),sin(g))*d*r*px,lod).rgb,1.)*w; } gl_FragColor=vec4(s.rgb/s.a,1.); }`;
+export function lens(gl){const cam=new T.PerspectiveCamera,mat=N=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,defines:{N},uniforms:{t:{value:null},px:{value:new T.Vector2},r:{value:0},lod:{value:0}},depthTest:false,depthWrite:false}),few=mat(18),many=mat(40),q=new T.Mesh(new T.PlaneGeometry(2,2),few),sc=new T.Scene;q.frustumCulled=false;sc.add(q);const rt=[null,null,null];
+ const get=(i,w,h,o)=>{let a=rt[i];if(!a)a=rt[i]=new T.WebGLRenderTarget(w,h,o);if(a.width!==w||a.height!==h)a.setSize(w,h);return a},mips={samples:4,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter};
+ const pass=(m,a,w,h,r,to)=>{const u=m.uniforms;q.material=m;u.t.value=a.texture;u.px.value.set(1/w,1/h);u.r.value=r;u.lod.value=Math.max(0,Math.log2(Math.max(1,r*(m===few?.42:.3))));gl.setRenderTarget(to);gl.render(sc,cam);gl.setRenderTarget(null)};
+ // s: 0 to 1. Far out of focus a small picture is enough: it is softened small and then only enlarged, which costs less than the sharp hall. weak: always so
+ return{draw(scene,view,W,H,s,res,weak){const far=s>.42||weak,k=Math.min(far?.45:1,(far?860:1920)/W),w=Math.max(2,Math.round(W*k)),h=Math.max(2,Math.round(H*k)),a=get(+far,w,h,mips),r=s*s*.036*Math.max(w,h*1.2);res.set(w,h);gl.setRenderTarget(a);gl.render(scene,view);
+   if(!far)return pass(few,a,w,h,r,null);const b=get(2,w,h,{minFilter:T.LinearFilter});pass(many,a,w,h,r,b);pass(few,b,w,h,0,null)},
+  dispose(){for(const a of rt)a?.dispose();few.dispose();many.dispose();q.geometry.dispose()}}}

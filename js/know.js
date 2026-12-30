@@ -1,0 +1,3 @@
+// One question under each animal. The answer is shown in words, and may be tried again.
+const q=document.querySelector('.kn-q');if(q){const say=q.querySelector('[role=status]'),b=[...q.querySelectorAll('button')],ar=document.documentElement.lang==='ar';
+q.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.getAttribute('aria-disabled'))return;const ok=t.dataset.i===q.dataset.right;for(const x of b)x.classList.remove('no');t.classList.add(ok?'yes':'no');say.textContent=ok?(ar?'صحيح. ':'Correct. ')+say.dataset.why:ar?'ليست هذه. جرّب إجابة أخرى.':'Not this one. Try another.';if(ok)for(const x of b)x.setAttribute('aria-disabled','true')})}
