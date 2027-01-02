@@ -1,7 +1,7 @@
 // The first picture first: the shop starts to load when it is there (or after three seconds), so that on a slow line the two do not share it.
 const H=document.documentElement,plain=()=>{H.classList.remove('expo-live','expo-wait','expo-back');H.classList.add('expo-light');window.dispatchEvent(new Event('expo-light'))};
-const img=document.querySelector('.expo-poster img'),go=()=>import('./main.js?v=32167352').catch(plain);
-if(H.classList.contains('mob'))import('../tour.js?v=32167352').catch(()=>{H.classList.remove('mob','mob-open');H.classList.add('expo-light')});
+const img=document.querySelector('.expo-poster img'),go=()=>import('./main.js?v=4ccd8088').catch(plain);
+if(H.classList.contains('mob'))import('../tour.js?v=4ccd8088').catch(()=>{H.classList.remove('mob','mob-open');H.classList.add('expo-light')});
 else if(H.classList.contains('expo-live'))img?Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,3000))]).then(go):go();
 // a slow line: after six seconds the visitor may choose the light version, at once and without a new page
 setTimeout(()=>{if(H.classList.contains('expo-wait'))H.classList.add('expo-late')},6000);

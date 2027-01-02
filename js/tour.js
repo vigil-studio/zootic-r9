@@ -1,5 +1,5 @@
-// The phone's tour, one stop after the other from the street to the long hall, over the whole screen: the rooms as finished pictures, every enclosure as its own photograph from the film
-// of the shop. The page's own scroll chooses the place and nothing else moves it: no WebGL, no snapping, no camera that goes on by itself. The change from one place to the next is one of focus: the picture one leaves goes soft, the next one comes over it as soft, and then becomes sharp. So no two places can ever be read at once.
+// The phone's tour: the same walk as on a computer, over the whole screen, played from pictures drawn beforehand. Nothing opens on the way: the animals are seen from outside, behind their glass, and live there.
+// The page's own scroll chooses the place and nothing else moves it: no WebGL, no snapping, no camera that goes on by itself. Held sideways, or where data is spared, one still picture follows the other by a change of focus.
 const d=document,H=d.documentElement,ar=H.lang==='ar',$=s=>d.querySelector(s),sec=$('.mt'),box=$('.mt-stage'),view=$('.mt-view'),ROOT=new URL(d.body.dataset.root,location.href).href;
 const L=JSON.parse($('#mt-data').textContent),N=L.length,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),RM=matchMedia('(prefers-reduced-motion:reduce)');
 const net=navigator.connection,lean=()=>!!net?.saveData||/(^|-)2g$/.test(net?.effectiveType||'')||(navigator.deviceMemory||8)<=2;
@@ -50,8 +50,8 @@ const memo=new Map,fit=(i,b,on=side)=>{const q=L[i][kind],key=[i,kind,w,h,low,b,
 // scaled down costs it many times the picture (that alone could make the browser give the page up)
 const under=()=>kind==='p'?foot.offsetHeight+8:Math.max(96,foot.offsetHeight+6),wide=(i,b=kind==='p'?118:96,on=side)=>{const q=L[i][kind];return Math.ceil(q.length<6?Math.max(w,h*q[0]/q[1]):q[0]*fit(i,b,on)[2])};
 function lay(l,u){const q=L[l.i][kind],W=wide(l.i,l.b,l.on),Hh=W*q[1]/q[0];if(l.W!==W){l.W=W;l.el.style.width=W+'px';l.el.style.height=Hh.toFixed(2)+'px'}
- const push=RM.matches?0:clamp(u+.5); // the approach is tied to the finger alone
- let s,X,Y;if(q.length<6){s=1+.05*push;X=clamp(w/2-W*s/2,w-W*s,0);Y=!l.i&&kind==='p'?0:clamp(h/2-Hh*s/2,h-Hh*s,0)} // the shop's front hangs from the top: its emblem clear of the bar on every phone
+ const push=RM.matches||kind==='p'?0:clamp(u+.5); // the approach is tied to the finger alone
+ let s,X,Y;if(q.length<6){s=1+.05*push;X=clamp(w/2-W*s/2,w-W*s,0);Y=clamp(h/2-Hh*s/2,h-Hh*s,0)} // the shop's front hangs from the top: its emblem clear of the bar on every phone
  else{const v=fit(l.i,l.b,l.on),cx=(q[2]+q[4])/2*W,cy=(q[3]+q[5])/2*Hh;s=1+SW*push;X=v[0]-cx*(s-1);Y=v[1]-cy*(s-1);if(W>=w-1&&v[0]<.5&&v[0]+W>w-1.5)X=clamp(X,w-W*s,0);if(Hh>=h-1&&v[1]<.5&&v[1]+Hh>h-1.5)Y=clamp(Y,h-Hh*s,0)}
  if(q.length>5){const ox=X>1||X+W*s<w-1,oy=Y>1||Y+Hh*s<h-1,open=ox||oy;if(open&&!l.back&&l.e.c.width){const b=l.back=d.createElement('canvas');b.className='mt-back';b.width=9;b.height=Math.round(9*h/w)||9;const a=l.e.c.width||l.e.c.naturalWidth,z=l.e.c.height||l.e.c.naturalHeight,k=Math.min(a/w,z/h);b.getContext('2d').drawImage(l.e.c,(a-w*k)/2,(z-h*k)/2,w*k,h*k,0,0,b.width,b.height);l.el.prepend(b)}if(l.back){Object.assign(l.back.style,{left:-X/s+'px',top:-Y/s+'px',width:w/s+'px',height:h/s+'px'});l.back.hidden=!open}l.el.classList.toggle('mt-in-x',ox);l.el.classList.toggle('mt-in-y',oy)}
  l.el.style.transform=`translate3d(${X.toFixed(2)}px,${Y.toFixed(2)}px,0) scale(${s.toFixed(5)})`}
@@ -62,7 +62,7 @@ const soften=c=>{const W=c.width||c.naturalWidth,q=(c.height||c.naturalHeight)/W
  for(let r=0;r<9;r++)for(const[s,o,x,X]of[[a,t,4,0],[t,a,w*4,1]])for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,p=(X?j:i)?k-x:k,n=(X?j<h-1:i<w-1)?k+x:k;for(let v=0;v<3;v++)o[k+v]=(s[p+v]+2*s[k+v]+s[n+v]+2)/4;o[k+3]=255}
  g.putImageData(I,0,0);e.className='mt-soft';return e};
 const cover=(l,to,delay,duration)=>{const v=l.v;if(!v)return null;const from=getComputedStyle(v).opacity;l.va?.cancel();v.hidden=false;v.style.opacity=to;return l.va=v.animate([{opacity:from},{opacity:to}],{duration,delay,easing:'ease-in-out',fill:'backwards'})};
-function show(){const g=file(cur,true),full=F.get(file(cur,false)),small=g&&G.get(g),e=full?.ok?full:small?.ok?small:null,top=layers.at(-1);if(!e||top?.e===e)return;if(told!==cur)words();if(top?.busy&&top.i===cur)return; // the sharper picture of the place waits until the change is over
+function show(){walk.go();const g=file(cur,true),full=F.get(file(cur,false)),small=g&&G.get(g),e=full?.ok?full:small?.ok?small:null,top=layers.at(-1);if(!e||top?.e===e)return;if(told!==cur)words();if(top?.busy&&top.i===cur)return; // the sharper picture of the place waits until the change is over
  const el=d.createElement('div'),l={el,e,i:cur,b:under(),on:side};el.className='mt-pic';el.dataset.at=cur;el.append(e.c);if(!RM.matches){l.v=soften(e.c);l.v.hidden=true;l.v.style.opacity=0;el.append(l.v)}
  const swap=top&&top.i===cur; // the same place, only sharper
  const go=()=>{while(layers[0]&&layers[0]!==l)layers.shift().el.remove();l.a=null;$('.mt-first')?.remove();tidy()};layers.push(l);lay(l,off());view.append(el);
@@ -84,10 +84,31 @@ function words(){clearTimeout(late.t);late.now=null;const first=told<0;told=cur;
 let want=''; // the enclosure somebody asked for by name: it stands first, and its name is the title
 const about=$('#about'),mk=(t,x,c)=>{const e=d.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 about.addEventListener('opened',()=>{const q=L[cur];const one=q.s.find(s=>s.i===want),title=one?one.n:q.n;want='';$('#about-t').textContent=title;const into=$('.about-in');into.replaceChildren();if(q.m)into.append(mk('p',q.m,'about-line'));
- for(const s of one?[one,...q.s.filter(s=>s!==one)]:q.s){if(!s.w&&!s.q.length)continue;const b=mk('section');if(s.p){const i=new Image;i.width=s.x[0];i.height=s.x[1];i.decoding='async';i.alt=(ar?'صورة من المعرض: ':'Photograph from the showroom: ')+(s.n||q.n);i.src=s.p;b.append(i)}if(q.s.length>1&&s.n){if(s.n!==title)b.append(mk('h3',s.n));if(s.l)b.append(mk('p',s.l))}
+ for(const s of one?[one,...q.s.filter(s=>s!==one)]:q.s){if(!s.w&&!s.q.length)continue;const b=mk('section');if(s.p){const i=new Image;i.width=s.x[0];i.height=s.x[1];i.decoding='async';i.alt=s.n||q.n;i.src=s.p;b.append(i)}if(q.s.length>1&&s.n){if(s.n!==title)b.append(mk('h3',s.n));if(s.l)b.append(mk('p',s.l))}
   if(s.q.length){const u=mk('ul');for(const[n,o,sci,p]of s.q){const l=mk('li'),a=mk(p?'a':'span');if(p)a.href=p;a.append(mk('b',n));if(o){const e=mk('span',o);e.lang=ar?'en':'ar';e.dir=ar?'ltr':'rtl';a.append(e)}if(sci){const e=mk('i',sci);e.lang='la';e.dir='ltr';a.append(e)}if(p)a.append(mk('em',ar?'في الأطلس':'In the atlas'));l.append(a);u.append(l)}b.append(u)}
   if(s.w)b.append(mk('p',s.w,'about-wow'));into.append(b)}about.scrollTop=0;$('#about-t').focus({preventScroll:true})});
 
+/* the walk between two stops: pictures drawn beforehand along one line through the shop (tools/tour-film.mjs), one file a way. The finger leads them and nothing else does; they lie over the still picture of the stop
+   only while one is under way. At the stop itself its animals live: a short film without a seam, which begins with the very same picture. Whoever saves data, or wants no motion, keeps the still pictures */
+const WN=640,walk=(()=>{const B=new Map,C=new Map;let c=null,g=null,v=null,at=null,raf=0,on=false,t0=0,calm0=0,drawn='',vid=-1,vt=0,slow=false;const can=()=>kind==='p'&&!RM.matches&&!lean()&&!!window.createImageBitmap;
+ // the files of the ways next to the visitor; the pictures stay packed, and only a handful round his place are open
+ /* never before the sharp picture of the place itself; and on a line that needs longer than five seconds for one of them the tour goes on with its still pictures */
+ const way=i=>{if(!L[i]?.w||slow||!can())return null;let e=B.get(i);if(e)return e;if(!F.get(file(cur,false))?.ok)return null;e={i,l:null,stop:new AbortController};B.set(i,e);setTimeout(()=>{if(!e.l&&B.get(i)===e&&!d.hidden){slow=true;e.stop.abort();B.delete(i);kick()}},5000);fetch(`${ROOT}m/w/${i}.bin`,{signal:e.stop.signal,priority:'low'}).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{const d=new DataView(b),n=d.getUint32(0,true),l=[];let o=4+4*n;for(let k=0;k<n;k++){const z=d.getUint32(4+4*k,true);l.push(new Blob([new Uint8Array(b,o,z)],{type:'image/webp'}));o+=z}e.l=l;kick()}).catch(()=>{if(B.get(i)===e){B.delete(i)}});return e},
+  key=(i,k)=>i*100+k,shut=m=>m?.close?.(),open1=(i,k)=>{const e=B.get(i),q=key(i,k);if(!e?.l||!e.l[k]||C.has(q))return;const s={i,k,m:null};C.set(q,s);createImageBitmap(e.l[k]).then(m=>{if(C.get(q)!==s)return shut(m);s.m=m;kick()}).catch(()=>{if(C.get(q)===s)C.delete(q)})};
+ const make=()=>{c=d.createElement('canvas');c.className='mt-way';c.width=WN;c.height=Math.round(WN*L[0].p[1]/L[0].p[0]);g=c.getContext('2d',{alpha:false});view.after(c);v=d.createElement('video');v.className='mt-live';v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disableRemotePlayback=true;v.preload='auto';v.addEventListener('playing',()=>{if(vid===cur&&!on)v.classList.add('on')});view.after(v)};
+ const place=()=>{const r=L[0].p[1]/L[0].p[0],W=Math.max(w,h/r),H1=W*r;for(const e of[c,v])Object.assign(e.style,{width:W+'px',height:H1+'px',left:(w-W)/2+'px',top:(h-H1)/2+'px'})};
+ const still=()=>{clearTimeout(vt);if(vid>=0){vid=-1;v.classList.remove('on');v.pause()}},
+  live=()=>{clearTimeout(vt);vt=setTimeout(()=>{const i=cur;if(away||on||!can()||!L[i]?.f||vid===i||d.hidden)return;vid=i;v.classList.remove('on');v.src=`${ROOT}m/v/${L[i].i}.mp4`;v.play().catch(()=>{/* a phone that saves its battery plays nothing by itself: the still picture stays */})},260)};
+ const kick=()=>{raf||=requestAnimationFrame(frame)};
+ function frame(t){raf=0;if(away||!can()||!L[0].w){if(c){c.classList.remove('on');on=false}return}if(!c){make();place()}const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;const p=pos();/* without its styles the tour has no height */if(!(step>0)||!Number.isFinite(p))return;if(at===null||!Number.isFinite(at)||Math.abs(p-at)>1.6)at=p;/* the eye follows the finger softly */at+=(p-at)*(1-Math.exp(-dt*13));if(Math.abs(p-at)<.0006)at=p;
+  const i=Math.min(N-2,Math.floor(at)),u=at-i,n=L[i].w,f=clamp((u-.05)/.9)*n,k=Math.floor(f),x0=f-k,going=!slow&&u>.05&&u<.95;/* between two pictures the one melts into the other while the finger moves; once it stands, the nearer one alone is seen */const rest=at===p;let x=x0;if(rest){const to=x0<.5?0:1;calm0=Math.min(1,calm0+dt*6);x=x0+(to-x0)*calm0}else calm0=0;/* the next one after this one, and only once the walk has begun */way(i);if(B.get(i)?.l&&(at>.02||u>0)){way(i+dir);if(B.get(i+dir)?.l||!L[i+dir]?.w)way(i-dir)}for(const j of B.keys())if(Math.abs(j-i)>2){B.get(j).stop.abort();B.delete(j)}
+  for(const j of[0,1,-1,2,-2,3,4,5,-3].map(j=>j*dir))if(k+j>=0&&k+j<=n)open1(i,k+j);/* the first pictures of the next way are ready before it begins */if(u>.7)for(let j=0;j<3;j++)open1(i+1,j);if(u<.3&&i)for(let j=0;j<3;j++)open1(i-1,(L[i-1].w||0)-j);
+  for(const[q,s]of C)if(s.i===i?Math.abs(s.k-k)>8:s.i===i+1?s.k>3||u<.5:s.i===i-1?s.k<L[s.i].w-3||u>.5:true){C.delete(q);shut(s.m)}
+  const A=C.get(key(i,k))?.m,Z=x>.02?C.get(key(i,k+1))?.m:null;if(A){const q=i+'.'+k+'.'+x.toFixed(2)+(x>.02&&!Z?'?':'');if(q!==drawn){drawn=q;g.globalAlpha=1;g.drawImage(A,0,0,c.width,c.height);if(Z){g.globalAlpha=x;g.drawImage(Z,0,0,c.width,c.height)}}}
+  const was=on;on=going&&(!!A||was&&B.get(i)?.l);if(on!==was)c.classList.toggle('on',on);if(on)still();else if(!going&&vid!==cur){if(vid>=0)still();live()}if(at!==p||on&&calm0<1||on&&!A&&B.get(i)?.l)kick()}
+ return{go:kick,size(){if(c)place();kick()},rest(){if(!c)return;still();c.classList.remove('on');on=false;for(const s of C.values())shut(s.m);C.clear();for(const e of B.values())e.stop.abort();B.clear()},
+  get on(){return on},get living(){return vid>=0&&!v.paused&&v.classList.contains('on')},get open(){return C.size},get at(){return at}}})();
+d.addEventListener('visibilitychange',()=>{d.hidden?walk.rest():walk.go()});
 const pos=()=>clamp((scrollY-sec.offsetTop)/step,0,N-1),off=()=>clamp(pos()-cur,-.5,.5);
 let pin=-1,pinT=0;
 let sizing=false; // without its stylesheet the stage grows with its content: measured once a turn, never from within the measuring
@@ -97,9 +118,9 @@ function read(){tick=0;if(!sizing&&(box.clientWidth!==w||box.clientHeight!==h)){
  const end=sec.offsetTop+sec.offsetHeight-h,out=scrollY>end+low*.45;if(out!==away){away=out;H.classList.toggle('mt-past',out);if(out)idle()}if(away)return;
  const p=pos(),i=cur<0||Math.abs(p-cur)>.54?Math.round(p):cur; // a little slack, so that a thumb resting on the border does not flicker between two places
  if(i!==cur){const dir=i<cur?-1:1;near=last;last=performance.now();cur=i;late();fetchAround(dir);show();says()}else if(!layers.length){fetchAround(1);show()}
- const u=off();for(const l of layers)if(l.i===cur)lay(l,u)}
+ const u=off();for(const l of layers)if(l.i===cur)lay(l,u);walk.go()}
 // below the tour nothing of it goes on working: the neighbours are let go, the place in view stays for the way back
-function idle(){clearTimeout(wait);drop(F,e=>e.i===cur);drop(G,e=>Math.abs(e.i-cur)<=1)}
+function idle(){clearTimeout(wait);walk.rest();drop(F,e=>e.i===cur);drop(G,e=>Math.abs(e.i-cur)<=1)}
 // a short tap on the picture opens the details; a long press, or a finger that moved, is none
 let down=0;view.addEventListener('pointerdown',()=>{down=performance.now()},{passive:true});view.addEventListener('click',()=>{if(cur>0&&tells(L[cur])&&performance.now()-down<500)more.click()});
 addEventListener('scroll',()=>{tick||=requestAnimationFrame(read);clearTimeout(note.t);note.t=setTimeout(note,300)},{passive:true});
@@ -113,7 +134,7 @@ d.querySelectorAll('.mt a[href="#schools"]').forEach(a=>a.addEventListener('clic
 function size(){const W=box.clientWidth,Hh=box.clientHeight,l=$('.mt-svh').offsetHeight||Hh;if(!W||W===w&&Hh===h&&l===low)return;const first=!w,was=cur,k=W<Hh?'p':'l',turned=k!==kind;w=W;h=Hh;low=l;kind=k;step=(sec.offsetHeight-h)/(N-1);
  if(!first){if(turned){for(const x of layers.splice(0))x.el.remove()}
   // turned round: the same stop, wherever the page now ends
-  if(!away&&was>=0){pin=was;pinT=performance.now()+400;scrollTo({top:sec.offsetTop+was*step,behavior:'instant'});cur=was}if(turned&&cur>=0){fetchAround(1);show()}if(cur>=0&&told===cur)turn(cur);for(const x of layers){x.b=under();x.on=side;lay(x,off())}}sizing=true;read();sizing=false}
+  if(!away&&was>=0){pin=was;pinT=performance.now()+400;scrollTo({top:sec.offsetTop+was*step,behavior:'instant'});cur=was}if(turned&&cur>=0){fetchAround(1);show()}if(cur>=0&&told===cur)turn(cur);for(const x of layers){x.b=under();x.on=side;lay(x,off())}walk.rest()}walk.size();sizing=true;read();sizing=false}
 new ResizeObserver(size).observe(box);
 const to=i=>{pin=-1;/* a place asked for just after a turn is not taken back to the one before */scrollTo({top:sec.offsetTop+i*step,behavior:'instant'})};
 // a stop, and in it one enclosure: the one in the picture is simply there, another one of the column opens in the details, with its own photograph and name
@@ -129,4 +150,4 @@ $('#animals')?.addEventListener('click',e=>{const a=e.target.closest('[data-filt
 if(cur>0)$('.mt-first')?.remove();
 size();
 {const id=new URLSearchParams(location.search).get('a'),i=id?L.findIndex(v=>v.i===id||v.s.some(s=>s.i===id)||v.x?.includes(id)):-1,t=performance.getEntriesByType('navigation')[0]?.type;const been=t==='back_forward'||t==='reload',was=history.state?.tour;if(been&&was>0){pin=was;pinT=performance.now()+500;scrollTo({top:sec.offsetTop+was*step,behavior:'instant'})}else if(i>=0&&!been){to(i);const go=()=>setTimeout(()=>visit(i,id));d.readyState==='complete'?go():addEventListener('load',go,{once:true})}}
-window.__tour={get at(){return cur},get layers(){return layers.length},get kept(){return[G.size,F.size]},get mb(){return[...F.values(),...G.values()].map(e=>e.c).concat(pool).reduce((a,c)=>a+(c?.getContext?c.width*c.height*4/1e6:0),0)},get settled(){return Math.abs(pos()-cur)<=.55},get q(){return L[cur]?.[kind]},get short(){return!!layers.at(-1)&&L[cur][kind].length>5&&!!fit(cur,layers.at(-1).b,layers.at(-1).on).short},get id(){return L[cur]?.i},get tells(){return cur>0&&tells(L[cur])},get sharp(){return layers.at(-1)?.i===cur&&!layers.at(-1).e.small},to,visit,step:()=>step};
+window.__tour={walk,get at(){return cur},get layers(){return layers.length},get kept(){return[G.size,F.size]},get mb(){return[...F.values(),...G.values()].map(e=>e.c).concat(pool).reduce((a,c)=>a+(c?.getContext?c.width*c.height*4/1e6:0),0)},get settled(){return Math.abs(pos()-cur)<=.55},get q(){return L[cur]?.[kind]},get short(){return!!layers.at(-1)&&L[cur][kind].length>5&&!!fit(cur,layers.at(-1).b,layers.at(-1).on).short},get id(){return L[cur]?.i},get tells(){return cur>0&&tells(L[cur])},get sharp(){return layers.at(-1)?.i===cur&&!layers.at(-1).e.small},to,visit,step:()=>step};

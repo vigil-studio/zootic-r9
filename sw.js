@@ -1,8 +1,8 @@
 // Offline copies in three caches. tools/build.mjs fills in the list and the content hashes.
-const {v,pics,list}={"v":"69cb33de88","pics":"bc4630ab9c","list":["","en/","offline.html","en/offline.html","css/base.css","css/home.css","css/gallery-r4.css","css/tour.css","css/front.css","css/shop.css","css/learn.css","js/shell.js","js/words.js","js/home.js","js/gallery-r4.js","img/logo.webp","fonts/el-messiri-600.woff2","fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2","fonts/ibm-plex-sans-latin-400-normal.woff2","fonts/ibm-plex-sans-latin-500-normal.woff2"]};
+const {v,pics,list}={"v":"87f5497e46","pics":"d1e2ceff04","list":["","en/","offline.html","en/offline.html","css/base.css","css/home.css","css/gallery-r4.css","css/tour.css","css/front.css","css/shop.css","css/learn.css","js/shell.js","js/words.js","js/home.js","js/gallery-r4.js","img/logo.webp","fonts/el-messiri-600.woff2","fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2","fonts/ibm-plex-sans-latin-400-normal.woff2","fonts/ibm-plex-sans-latin-500-normal.woff2"]};
 const B=new URL('./',self.location).pathname,NS='zootic:'+B+':',SHELL=NS+'shell-'+v,PAGES=NS+'pages',PICS=NS+'pics-'+pics,MAX={[PAGES]:40,[PICS]:420};
 const heavy=p=>/^(vendor|set|x|m|real\/v)\//.test(p),sparing=r=>!!self.navigator.connection?.saveData||r?.headers.get('save-data')==='on';
-const still=p=>/\.(webp|avif|woff2)$/.test(p)||/^(vendor|x)\//.test(p); // does not change under its name within a release
+const still=p=>/\.(webp|avif|woff2)$/.test(p)||/^(vendor|x|m\/w)\//.test(p); // does not change under its name within a release
 const home=p=>list.includes(p)?SHELL:still(p)?PICS:/(^|\/|\.html)$/.test(p)?PAGES:SHELL;
 // stored without the query: a search is the same page; the numbers of the halls are the exception, their mark names their release
 const key=(p,u)=>B+p+(/^x\/.*\.(json|bin|gz)$/.test(p)?new URL(u).search:'');

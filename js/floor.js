@@ -1,6 +1,6 @@
 // The map: a stop of the shop by its number or its name, or an animal of the atlas by name. A stop: the visitor stands there. An animal: its page in the atlas opens.
 // It speaks to whichever tour is on the page.
-import {N,E,more,hit,near,whole} from './find.js?v=32167352';
+import {N,E,more,hit,near,whole} from './find.js?v=4ccd8088';
 const d=document,H=d.documentElement,ar=H.lang==='ar',m=d.getElementById('floor'),q=m.querySelector('input'),list=m.querySelector('ul'),say=m.querySelector('[role=status]'),go=[...m.querySelectorAll('[data-to]')],homes=[...m.querySelectorAll('[data-s]')];
 const S=JSON.parse(d.getElementById('mt-data').textContent).map(v=>{const s=v.s.map(s=>({...s,_k:N(s.k)}));return{...v,s,_k:[N(v.k),...s.map(s=>s._k)].join(' ')}});
 const A=[...d.querySelectorAll('#animals [data-specimen]')].map(c=>({n:c.querySelector('b').textContent,u:c.querySelector('a').href,_k:N(more(c.dataset.name,c.dataset.group.split(' ')))}));

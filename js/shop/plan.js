@@ -1,5 +1,5 @@
 // The shop as the walk knows it: the plan (x/shop/plan.json) and the line one walks (x/shop/walk-*.json), and where on the page each step of it lies.
-import * as T from '../expo/three.js?v=6ecd1f48';import {shop,face,pick} from './geo.js?v=32167352';
+import * as T from '../expo/three.js?v=6ecd1f48';import {shop,face,pick} from './geo.js?v=4ccd8088';
 export const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 export function plan(L){const B=shop(L),zone=Object.fromEntries(L.rooms.map((r,i)=>[r.id,i])),st=L.stations.map(s=>({...s,zone:zone[s.room],b:B.by[s.id]||null,face:B.by[s.id]?face(B.by[s.id]).map(p=>V(...p)):null}));
  return{L,B,zones:L.rooms,zone,stations:st,byId:Object.assign(Object.create(null),Object.fromEntries(st.map(s=>[s.id,s]))),pick:(o,d)=>{const b=pick(B,[o.x,o.y,o.z],[d.x,d.y,d.z]);return b&&st.find(s=>s.b===b)}}}

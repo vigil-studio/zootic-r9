@@ -1,7 +1,7 @@
 // The visitor's body. The page scrolls as every page does (wheel, trackpad, thumb, keys, scrollbar) and the feet follow it along the line; nothing is held back.
 // When the hand rests, the step that was begun is finished: the walk comes to rest at a stop and the page is laid there, unseen. An enclosure that is chosen is walked up to.
 // The feet keep up with the hand; the head turns after them at its own calm rate. What is too far away to be walked to in good time is reached through the veil.
-import * as T from '../expo/three.js?v=6ecd1f48';import {V,clamp,mix,sm} from './plan.js?v=32167352';
+import * as T from '../expo/three.js?v=6ecd1f48';import {V,clamp,mix,sm} from './plan.js?v=4ccd8088';
 const TURN=1.36,TILT=.95,FAR=10,LATE=1.25; // the head: radians a second. How far the feet may fall behind the page (metres of the way), and how long a scroll may take to come to rest (seconds)
 const ease=t=>t*t*t*(10+t*(-15+6*t)),UP=V(0,1,0);
 export function rig({cam,stage,phone,way,tall,list}){
@@ -36,6 +36,8 @@ export function rig({cam,stage,phone,way,tall,list}){
   // the page is laid where the visitor stands; the stage does not move
   put(v){want=v;caught=false;laid=Math.round(spot(v));scrollTo({top:laid,behavior:'instant'});laid=scrollY;quiet=now0()+90},
   start(t){started=cut=true;laid=scrollY;if(t){s=want=t.s;A.goal=t;A.put(s);before(t,now)}else{s=want=scrollY>edge()+2?final():place(scrollY);stand(s,now)}copy(aim,now)},
+  // set down at a place, at once and with no page under it (tools/tour-film.mjs)
+  set(v){trip=fly=veil=null;chase=false;vel=pend=0;s=want=v;cut=started=true;laid=scrollY;quiet=1e15;hx=hy=ly=lp=0},
   // the phone was turned: the other walk, the same stop
   fresh(old){if(!started||!old)return;const q=stops()[Math.min(old.i,stops().length-1)];trip=fly=null;chase=false;vel=0;cut=true;s=want=A.goal?A.goal.s:q.s;if(scrollY<=edge()+2)A.put(s)},
   // one wish: the next stop or the one before. False: there is nothing further on this side, and the page may go on

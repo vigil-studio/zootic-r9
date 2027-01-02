@@ -3,7 +3,7 @@
 // From one photograph to the next the change is direct, and the hall is not seen between them (only where a way is marked `hall`, tools/shop-stations.mjs). The soft part is the smaller one: about a third of the way on the page.
 // How much of it is seen follows from the place one stands at, and from nothing else. Forwards, backwards, by wheel, key or map it is the same.
 // Every picture has a small glimpse (m/u), which is there long before the photograph: it is shown out of focus, and becomes sharp when the photograph has come.
-import {clamp,mix,sm} from './plan.js?v=32167352';
+import {clamp,mix,sm} from './plan.js?v=4ccd8088';
 const d=document,PAIR=[.31,.69],HALL=.18,GROW=.03,VIEW={w:2000,h:1000,box:[.3,.3,.7,.7],files:[]},VIEWP={w:460,h:1000,box:[.3,.3,.7,.7],files:[]}; // shares of the way from stop to stop: where one photograph changes into the next, and how much of the way one takes to give way to the hall
 // p = how near a photograph is (0 to 1). First the hall goes soft, then the soft photograph comes over the soft hall, then the photograph becomes sharp
 export const hallSoft=p=>sm(0,.28,p),over1=p=>sm(.16,.74,p),ownSoft=p=>1-sm(.68,1,p);

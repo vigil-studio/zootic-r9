@@ -1,4 +1,4 @@
-import {N,E,more,hit,near} from './find.js?v=32167352';
+import {N,E,more,hit,near} from './find.js?v=4ccd8088';
 const d=document,ar=d.documentElement.lang==='ar',T=(a,e)=>ar?a:e,dir=d.querySelector('.r4-directory'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 const root=d.body.dataset.root,base=root+(d.body.dataset.base||'');
 if(dir){const cells=[...dir.querySelectorAll('[data-specimen]')],kinds=[...dir.querySelectorAll('[data-filter]')],form=dir.querySelector('form'),input=form.querySelector('input'),count=dir.querySelector('.r4-count'),finds=dir.querySelector('.r4-finds'),h1=d.querySelector('h1[data-all]'),abs=u=>new URL(u,location.href).href,R=abs(root),L=abs(base);

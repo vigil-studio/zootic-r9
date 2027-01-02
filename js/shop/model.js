@@ -1,5 +1,5 @@
 // A plain model of a zone, built from the numbers of the plan. It stands in until the finished zone is here, or for good where that never arrives, so that the walk never ends in nothing.
-import * as T from '../expo/three.js?v=6ecd1f48';import {V} from './plan.js?v=32167352';import {ENV,env,glass} from './mat.js?v=32167352';import {GATE,DOOR} from './geo.js?v=32167352';
+import * as T from '../expo/three.js?v=6ecd1f48';import {V} from './plan.js?v=4ccd8088';import {ENV,env,glass} from './mat.js?v=4ccd8088';import {GATE,DOOR} from './geo.js?v=4ccd8088';
 const C={wall:[.50,.49,.46],ceil:[.62,.60,.55],floor:[.60,.585,.55],pave:[.13,.13,.135],night:[.03,.032,.04],dark:[.035,.035,.04],pine:[.56,.36,.17],pale:[.72,.60,.42],rock:[.17,.18,.20],sand:[.74,.63,.45],white:[.82,.82,.80],blue:[.16,.33,.42],leaf:[.10,.24,.08],terra:[.52,.24,.12],taupe:[.42,.36,.31],green:[.42,.48,.43],goods:[.55,.50,.46],lamp:[9,9,9]};
 const VS=/* glsl */`attribute vec3 aC; varying vec3 vP,vN,vC; void main(){ vP=position; vN=normal; vC=aC; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 const FS=/* glsl */`varying vec3 vP,vN,vC; uniform float uDim; ${ENV}
@@ -37,7 +37,7 @@ export function model(P,id){const p=[],n=[],c=[],ix=[],gp=[],gn=[],gi=[],z=P.zon
   pane([0,low+(h-low)/2,d/2+.01],w,h-low,b)}
  const G=(a,b,i)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(b),3));g.setIndex(i);return g},g=G(p,n,ix),E=env(z,P.zone[id]),out=new T.Group;g.setAttribute('aC',new T.BufferAttribute(new Float32Array(c),3));
  const o=new T.Mesh(g,new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{...E,uDim:{value:id==='street'?.8:1}}}));o.frustumCulled=false;out.add(o);if(gp.length){const q=new T.Mesh(G(gp,gn,gi),glass(E));q.frustumCulled=false;q.renderOrder=5;out.add(q)}return out}
-import {block} from './geo.js?v=32167352';const blockOf=f=>block(f.pos,f.size,f.yaw);
+import {block} from './geo.js?v=4ccd8088';const blockOf=f=>block(f.pos,f.size,f.yaw);
 // The two leaves of the door: clear glass on floor springs, square black pulls. They open inwards as somebody comes and close behind him.
 export function door(P){const g=new T.Group,E=env(P.zones[1],1),leaves=[];for(const s of[-1,1]){const h=new T.Group;h.position.set(s*DOOR.hinge,0,0);const pl=new T.Mesh(new T.PlaneGeometry(DOOR.w,DOOR.h),glass(E));pl.position.set(-s*DOOR.w/2,.02+DOOR.h/2,0);pl.renderOrder=6;h.add(pl);
   const p=[],n=[],c=[],ix=[],box=(m,q,col)=>{for(const f of N){const k=p.length/3,u=f[0]?[0,1,0]:[1,0,0],v=[f[1]*u[2]-f[2]*u[1],f[2]*u[0]-f[0]*u[2],f[0]*u[1]-f[1]*u[0]];for(const[a,e]of[[-1,-1],[1,-1],[1,1],[-1,1]]){p.push(...[0,1,2].map(i=>m[i]+q[i]/2*(f[i]+u[i]*a+v[i]*e)));n.push(...f);c.push(...col)}ix.push(k,k+1,k+2,k,k+2,k+3)}},K=[.007,.007,.008],X=a=>-s*a;
